@@ -83,20 +83,20 @@
     --mark-color: var(--fg1);
     --mark-background: var(--bg3);
 
-    --blockquote-border-color: var(--byellow);
+    --blockquote-border-color: var(--WASTELAND);
 
-    --link-color: var(--byellow);
+    --link-color: var(--WASTELAND);
 
     --notice-background: var(--bg1);
     --notice-important-background: #2e2222ff;
     --notice-important-border-color: var(--red);
     --notice-tip-background: #222e2eff;
-    --notice-tip-border-color: var(--yellow);
+    --notice-tip-border-color: var(--WASTELAND);
 
-    --sidebar-nav-link-color--active: var(--byellow);
-    --sidebar-nav-link-border-color--active: var(--byellow);
-    --sidebar-name-color: var(--byellow);
-    --theme-color: var(--byellow);
+    --sidebar-nav-link-color--active: var(--WASTELAND);
+    --sidebar-nav-link-border-color--active: var(--WASTELAND);
+    --sidebar-name-color: var(--WASTELAND);
+    --theme-color: var(--WASTELAND);
 
     --copycode-background: var(--bg0_s);
     --copycode-color: var(--fg2);
@@ -109,7 +109,7 @@
     --search-clear-icon-color1: var(--bg2);
     --search-clear-icon-color2: var(--fg3);
     --search-result-keyword-background: var(--bg0);
-    --search-result-keyword-color: var(--yellow);
+    --search-result-keyword-color: var(--WASTELAND);
     --search-result-keyword-margin: 0;
     --search-result-keyword-padding: 0;
 
