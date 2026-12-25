@@ -64,3 +64,10 @@ button.sidebar-toggle { background: #111111 !important; background-color: #11111
 button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; opacity: 1 !important; filter: none !important; }
 .sidebar-toggle { background: #111111 !important; background-color: #111111 !important; width: 44px !important; height: 44px !important; }
 button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; width: 44px !important; height: 44px !important; }
+.sidebar { background: linear-gradient(180deg, #161616, #0D0D0D) !important; border-right: 1px solid #2A1A00 !important; box-shadow: 4px 0 24px rgba(0,0,0,0.8), inset -1px 0 0 rgba(255,175,0,0.15) !important; }
+.sidebar-nav a { padding: 6px 12px !important; border-radius: 4px !important; transition: all 0.2s ease !important; }
+.sidebar-nav a:hover, .sidebar-nav li.active > a { background: linear-gradient(90deg, rgba(255,175,0,0.18), transparent) !important; transform: translateX(4px) !important; }
+.markdown-section { background: linear-gradient(180deg, #101010, #0A0A0A) !important; border: 1px solid #1F1F1F !important; box-shadow: 0 0 40px rgba(0,0,0,0.9), inset 0 0 60px rgba(0,0,0,0.6) !important; padding: 40px !important; }
+.search input { background: linear-gradient(180deg, #1F1F1F, #141414) !important; border: 1px solid #2A1A00 !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.8) !important; border-radius: 4px !important; }
+button.sidebar-toggle { background: linear-gradient(180deg, #1C1C1C, #111111) !important; border: 1px solid #2A1A00 !important; border-radius: 0 6px 6px 0 !important; box-shadow: 2px 2px 10px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,175,0,0.2) !important; width: 40px !important; height: 40px !important; }
+.sidebar-toggle span { background-color: #FFAF00 !important; box-shadow: 0 0 6px red !important; height: 3px !important; border-radius: 2px !important; }
