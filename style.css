@@ -53,3 +53,6 @@ a:hover, .markdown-section a:hover, .sidebar-nav a:hover { text-decoration: none
 .sidebar-toggle { background: #111111 !important; }
 .sidebar-toggle span { background-color: #FFAF00 !important; }
 button.sidebar-toggle, .sidebar-toggle-button { background: #111111 !important; background-color: #111111 !important; border: none !important; box-shadow: none !important; }
+.search .matching-post, .search .results-panel { background: #111111 !important; color: #C8C8C8 !important; }
+.search mark, mark { background: transparent !important; color: #FFAF00 !important; font-size: inherit !important; padding: 0 !important; }
+.search h2, .search p { color: #C8C8C8 !important; }
