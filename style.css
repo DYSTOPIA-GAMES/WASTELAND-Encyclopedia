@@ -62,3 +62,5 @@ button.sidebar-toggle { background: #2A2A2A !important; background-color: #2A2A2
 button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; }
 .markdown-section::before { content: ""; display: block; height: 220px; background: url("WASTELAND.png") center / contain no-repeat; margin-bottom: 20px; }
 button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; opacity: 1 !important; filter: none !important; }
+.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; width: 44px !important; height: 44px !important; }
+button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; width: 44px !important; height: 44px !important; }
