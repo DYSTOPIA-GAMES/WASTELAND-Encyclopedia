@@ -71,3 +71,7 @@ button.sidebar-toggle { background: #111111 !important; background-color: #11111
 .search input { background: linear-gradient(180deg, #1F1F1F, #141414) !important; border: 1px solid #2A1A00 !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.8) !important; border-radius: 4px !important; }
 button.sidebar-toggle { background: linear-gradient(180deg, #1C1C1C, #111111) !important; border: 1px solid #2A1A00 !important; border-radius: 0 6px 6px 0 !important; box-shadow: 2px 2px 10px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,175,0,0.2) !important; width: 40px !important; height: 40px !important; }
 .sidebar-toggle span { background-color: #FFAF00 !important; box-shadow: 0 0 6px red !important; height: 3px !important; border-radius: 2px !important; }
+.sidebar-toggle, button.sidebar-toggle { position: fixed !important; z-index: 9992 !important; }
+.sidebar-toggle, button.sidebar-toggle { width: 36px !important; height: 36px !important; padding: 8px !important; border-radius: 6px !important; transition: all 0.2s ease !important; }
+.sidebar-toggle:hover, button.sidebar-toggle:hover { background: #2A1A00 !important; box-shadow: 0 0 12px red, 0 0 24px rgba(255,0,0,0.6) !important; }
+.sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red, 0 0 16px rgba(255,0,0,0.8) !important; }
