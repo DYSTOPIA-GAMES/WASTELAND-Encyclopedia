@@ -46,3 +46,9 @@ body::before {
 .markdown-section code, .markdown-section pre { background: #1F1F1F !important; color: var(--amber) !important; border: 1px solid #0F0F0F !important; }
 .search input { background: #1F1F1F !important; color: var(--amber) !important; border: 1px solid #0F0F0F !important; }
 .markdown-section img { border: none !important; box-shadow: none !important; }
+.search input { color: #FFFFFF !important; }
+.search input::placeholder { color: #C8C8C8 !important; opacity: 1 !important; }
+.docsify-pagination-container { display: none !important; }
+a:hover, .markdown-section a:hover, .sidebar-nav a:hover { text-decoration: none !important; border-bottom: none !important; }
+.sidebar-toggle { background: #111111 !important; }
+.sidebar-toggle span { background-color: #FFAF00 !important; }
