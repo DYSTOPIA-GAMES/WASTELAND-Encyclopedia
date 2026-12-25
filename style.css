@@ -1,43 +1,212 @@
-@font-face { font-family: 'WASTELAND'; src: url("fonts/WASTELAND-Regular.ttf") format('truetype'); }
-:root {
-  --amber: #FFAF00; --bg: #0A0A0A; --panel: #111111; --text: #C8C8C8; --mono-tint1: #808080;
-  --theme-color: var(--amber); --base-background-color: var(--bg); --base-color: var(--text);
-  --base-font-family: 'WASTELAND', Georgia, serif; --base-font-size: 18px; --base-line-height: 1.7;
-  --link-color: var(--amber); --sidebar-background: var(--panel); --sidebar-name-color: var(--amber);
-  --sidebar-nav-link-color: var(--text); --sidebar-nav-link-color--active: var(--amber);
-  --sidebar-nav-link-border-color--active: #FFFFFF; --sidebar-border-color: #FFFFFF;
-  --search-background: var(--panel); --search-result-keyword-background: transparent; --search-result-keyword-color: #FFAF00;
-  --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F;
-  --code-theme-background: #1F1F1F; --code-theme-text: var(--amber);
+@font-face {
+  font-family: 'WASTELAND';
+  src: url("fonts/WASTELAND-Regular.ttf") format('truetype');
 }
+
+:root {
+  --amber: #FFAF00;
+  --bg: #0A0A0A;
+  --panel: #111111;
+  --text: #C8C8C8;
+  --gray: #808080;
+  --line: #1F1F1F;
+  --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
+
+  /* Docsify Themable variables: set the theme itself, do not fight it. */
+  --theme-color: var(--amber);
+  --mono-tint1: var(--gray);
+  --base-background-color: var(--bg);
+  --base-color: var(--text);
+  --base-font-family: 'WASTELAND', Georgia, serif;
+  --base-font-size: 18px;
+  --base-line-height: 1.7;
+  --heading-color: var(--amber);
+  --link-color: var(--amber);
+  --code-theme-background: var(--line);
+  --code-theme-text: var(--amber);
+
+  --sidebar-background: var(--panel);
+  --sidebar-border-color: var(--line);
+  --sidebar-name-color: var(--amber);
+  --sidebar-nav-link-color: var(--text);
+  --sidebar-nav-link-color--hover: var(--amber);
+  --sidebar-nav-link-color--active: var(--amber);
+  --sidebar-nav-link-border-color--active: #FFFFFF;
+  /* Original v / > symbols: always the text gray #C8C8C8, never amber,
+     in every state (the theme paints them amber when active/collapsed). */
+  --sidebar-nav-pagelink-background: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
+  --sidebar-nav-pagelink-background--loaded: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
+  --sidebar-nav-pagelink-background--active: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
+  --sidebar-nav-pagelink-background--collapse: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
+
+  --sidebar-toggle-background: var(--panel);
+  --sidebar-toggle-icon-color: var(--gray);
+  --sidebar-toggle-border-color: var(--line);
+
+  --search-background: transparent;
+  --search-margin: 16px;
+  --search-padding: 0;
+  --search-input-margin: 0;
+  --search-input-background-color: #141414;
+  --search-input-background-color--focus: #141414;
+  --search-input-border-color: #FFFFFF;
+  --search-input-border-width: 1px;
+  --search-input-border-radius: 6px;
+  --search-input-color: #FFFFFF;
+  --search-input-placeholder-color: var(--gray);
+  --search-result-heading-color: #FFFFFF;
+  --search-result-item-color: #FFFFFF;
+  --search-result-item-border-width: 0;
+  --search-result-item-border-color: transparent;
+  --search-result-keyword-background: transparent;
+  --search-result-keyword-color: var(--amber);
+  --search-result-keyword-margin: 0;
+  --search-result-keyword-padding: 0;
+  --search-result-keyword-border-radius: 0;
+}
+
 * { font-family: 'WASTELAND', Georgia, serif !important; }
+
 body, .content { background: var(--bg) !important; color: var(--text) !important; }
-body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 30;
-  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0,0,0,.35) 75%, rgba(0,0,0,.70) 100%); }
-.sidebar { background: linear-gradient(180deg,#161616,#0D0D0D) !important; border-right: 1px solid #1F1F1F !important; z-index: 40 !important; }
-.markdown-section { background: transparent !important; border: none !important; box-shadow: none !important; color: var(--text) !important; }
-.markdown-section::before { content: ""; display: block; height: 220px; background: url("images/WASTELAND.png") center/contain no-repeat; margin-bottom: 20px; }
-.markdown-section h1,.markdown-section h2,.markdown-section h3,.app-name-link,.markdown-section a,
-.sidebar-nav a:hover,.sidebar-nav li.active>a { color: var(--amber) !important;
-  text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.85),0 0 34px rgba(255,0,0,.55),0 0 52px rgba(255,0,0,.35) !important; }
-.markdown-section h1 { letter-spacing: 2px !important; border-bottom: 1px solid #1F1F1F !important; padding-bottom: 12px !important; }
+
+/* Soft vignette, behind the sidebar. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #161616, #0D0D0D) !important;
+  border-right: 1px solid var(--line) !important;
+  z-index: 40 !important;
+}
+
 .app-name-link { letter-spacing: 2px !important; }
-.sidebar-nav a { color: var(--text) !important; text-decoration: none !important; padding: 5px 10px 5px 18px !important; letter-spacing: .5px !important; }
+
+.sidebar-nav a {
+  color: var(--text) !important;
+  text-decoration: none !important;
+  padding: 5px 10px 5px 18px !important;
+  letter-spacing: .5px !important;
+}
+
+/* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
+.markdown-section h1, .markdown-section h2, .markdown-section h3,
+.markdown-section a, .app-name-link,
+.sidebar-nav a:hover, .sidebar-nav li.active > a {
+  color: var(--amber) !important;
+  text-shadow: var(--glow) !important;
+  text-decoration: none !important;
+}
+
+.markdown-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+
+.markdown-section::before {
+  content: "";
+  display: block;
+  height: 220px;
+  background: url("images/WASTELAND.png") center / contain no-repeat;
+  margin-bottom: 20px;
+}
+
+.markdown-section h1 {
+  letter-spacing: 2px !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding-bottom: 12px !important;
+}
+
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
-.sidebar-toggle, .sidebar-toggle-button { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
-  padding: 8px !important; background: var(--panel) !important; border: 1px solid #1F1F1F !important;
-  border-radius: 6px !important; box-shadow: none !important; }
-.sidebar-toggle span, .sidebar-toggle-button span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
-.sidebar-toggle:hover span, .sidebar-toggle-button:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.search { margin: 16px !important; }
-.search .input-wrap { display: flex !important; align-items: center !important; background: #141414 !important; border: 1px solid #FFFFFF !important; border-radius: 6px !important; overflow: hidden !important; }
-.search input { flex: 1 !important; background: transparent !important; color: #FFFFFF !important; border: none !important; outline: none !important; padding: 10px 12px !important; font-size: 16px !important; letter-spacing: 1px !important; }
-.search input::placeholder { color: #808080 !important; opacity: 1 !important; }
-.search .clear-button svg { display: none !important; }
-.search .clear-button::after { content: 'X' !important; }
-.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
-.search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
-.search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
-.search em.search-keyword { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; font-style: normal !important; }
+
+/* Hamburger: theme geometry untouched, gray bars, amber glow on hover only. */
+.sidebar-toggle:hover .sidebar-toggle-button { color: var(--amber) !important; }
+.sidebar-toggle:hover span { box-shadow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .9) !important; }
+
+/* Search: one white border around the whole bar, nothing else. */
+.sidebar .search {
+  margin: 16px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.sidebar .search .input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  background: #141414 !important;
+  border: 1px solid #FFFFFF !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+.sidebar .search input[type="search"] {
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 10px 12px !important;
+  font-size: 16px !important;
+  letter-spacing: 1px !important;
+  appearance: none !important;
+}
+
+.sidebar .search input[type="search"]:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar .search input[type="search"]::placeholder { color: var(--gray) !important; opacity: 1 !important; }
+
+/* Big X in the WASTELAND font, no circle (the theme SVG is hidden). */
+.sidebar .search .clear-button svg { display: none !important; }
+.sidebar .search .clear-button::after { content: 'X' !important; }
+.sidebar .search .clear-button {
+  background: transparent !important;
+  color: var(--gray) !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  padding: 0 12px !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+.sidebar .search .clear-button:hover {
+  color: var(--amber) !important;
+  text-shadow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .9) !important;
+}
+
+/* Results: white text, no panel, no line under the result. */
+.sidebar .search .results-panel,
+.sidebar .search .matching-post {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+.sidebar .search .matching-post h2 { color: #FFFFFF !important; text-shadow: none !important; }
+.sidebar .search .matching-post p { color: #FFFFFF !important; }
+.sidebar .search .matching-post p:empty { display: none !important; }
+
+/* The found word, in the title and in the snippet: amber with red glow. */
+.sidebar .search em.search-keyword {
+  background: transparent !important;
+  color: var(--amber) !important;
+  text-shadow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .9) !important;
+  font-style: normal !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
