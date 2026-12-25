@@ -22,18 +22,18 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .sidebar-nav a { color: var(--text) !important; text-decoration: none !important; padding: 5px 10px 5px 18px !important; letter-spacing: .5px !important; }
 
 a:hover { text-decoration: none !important; }
-.search, .search .input-wrap { background: var(--panel) !important; border-top: 1px solid #FFFFFF !important; border-bottom: 1px solid #FFFFFF !important; }
-.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: var(--panel) !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; cursor: pointer !important; }
-.search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.search input { background: #141414 !important; color: #FFFFFF !important; border: 1px solid #1F1F1F !important; border-radius: 4px !important; letter-spacing: 1px !important; }
-.search input::placeholder { color: #C8C8C8 !important; opacity: 1 !important; }
-.search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
-.search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
-.search .matching-post h2 mark,.search mark { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.search mark { background: transparent !important; color: var(--amber) !important; }
 .docsify-pagination-container { display: none !important; }
 .sidebar-toggle, .sidebar-toggle-button { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
   padding: 8px !important; background: var(--panel) !important; border: 1px solid #1F1F1F !important;
   border-radius: 6px !important; box-shadow: none !important; }
 .sidebar-toggle span, .sidebar-toggle-button span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
 .sidebar-toggle:hover span, .sidebar-toggle-button:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
+.search { margin: 16px !important; }
+.search .input-wrap { display: flex !important; align-items: center !important; background: #141414 !important; border: 1px solid #FFFFFF !important; border-radius: 6px !important; overflow: hidden !important; }
+.search input { flex: 1 !important; background: transparent !important; color: #FFFFFF !important; border: none !important; outline: none !important; padding: 10px 12px !important; font-size: 16px !important; letter-spacing: 1px !important; }
+.search input::placeholder { color: #808080 !important; opacity: 1 !important; }
+.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; }
+.search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
+.search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
+.search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
+.search mark { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
