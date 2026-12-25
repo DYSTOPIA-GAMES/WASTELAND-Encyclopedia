@@ -213,3 +213,7 @@ body::before { z-index: 9990 !important; background: radial-gradient(ellipse 120
 .sidebar { z-index: 9991 !important; }
 body, .content, .markdown-section { background: #161616 !important; }
 body::before { background: radial-gradient(ellipse 110% 110% at 62% center, transparent 0%, transparent 38%, rgba(0,0,0,0.25) 62%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0.85) 100%) !important; }
+body, .content, .markdown-section { background: #0A0A0A !important; }
+.sidebar { background: #111111 !important; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link, .markdown-section a, .sidebar-nav a:hover, .sidebar-nav li.active > a, .pagination-item-title, .pagination-item-label { color: #FFAF00 !important; text-shadow: none !important; }
+body::before { background: radial-gradient(ellipse 110% 110% at 62% center, transparent 0%, transparent 45%, rgba(0,0,0,0.35) 75%, rgba(0,0,0,0.70) 100%) !important; }
