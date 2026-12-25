@@ -39,7 +39,3 @@ a:hover { text-decoration: none !important; }
 .search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
 .search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
 .search mark { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.sidebar-nav a:hover { background-image: none !important; }
-.sidebar-nav li > a::before { content: ">" !important; display: inline-block !important; width: 18px !important; margin-left: -18px !important; color: inherit !important; }
-.sidebar-nav li.open > a::before { content: "v" !important; }
-.sidebar-nav a:hover::before,.sidebar-nav li.active>a::before { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
