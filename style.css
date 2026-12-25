@@ -34,5 +34,3 @@ a:hover { text-decoration: none !important; }
 .sidebar-toggle:hover span, .sidebar-toggle-button:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
 
 :root { --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F; }
-.sidebar-nav li > p::before, .sidebar-nav .folder::before { content: "▸ "; color: #808080 !important; }
-.sidebar-nav li.open > p::before { content: "▾ "; color: #FFAF00 !important; }
