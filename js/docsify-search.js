@@ -201,6 +201,36 @@
     return keyword;
   }
 
+
+  /**
+   * Highlights the searched words in a result title, the same way the
+   * content snippet is highlighted. Without this, a page whose match is
+   * only in its title (and whose body is empty) renders as plain text
+   * with no .search-keyword element for the stylesheet to color.
+   */
+  function highlightTitle(title, keywords) {
+    var pattern = keywords
+      .filter(function (keyword) { return keyword; })
+      .map(function (keyword) {
+        return escapeHtml(ignoreDiacriticalMarks(keyword)).replace(
+          /[|\\{}()[\]^$+*?.]/g,
+          '\\$&'
+        );
+      })
+      .sort(function (a, b) { return b.length - a.length; })
+      .join('|');
+
+    var text = escapeHtml(ignoreDiacriticalMarks(title));
+
+    if (!pattern) {
+      return text;
+    }
+
+    return text.replace(new RegExp(pattern, 'gi'), function (word) {
+      return "<em class=\"search-keyword\">" + word + "</em>";
+    });
+  }
+
   /**
    * @param {String} query Search query
    * @returns {Array} Array of results
@@ -283,7 +313,7 @@
 
         if (matchesScore > 0) {
           var matchingPost = {
-            title: handlePostTitle,
+            title: highlightTitle(postTitle, keywords),
             content: postContent ? resultStr : '',
             url: postUrl,
             score: matchesScore,
