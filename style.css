@@ -42,3 +42,4 @@ a:hover { text-decoration: none !important; }
 :root { --mono-tint1: #808080; }
 .search em,.search strong { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; font-style: normal !important; }
 .search .matching-post h2 .search-keyword,.search .results-panel .search-keyword { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
+:root { --search-result-keyword-background: transparent; --search-result-keyword-color: #FFAF00; }
