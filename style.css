@@ -25,7 +25,7 @@
   --code-theme-text: var(--amber);
 }
 * { font-family: 'WASTELAND', Georgia, serif !important; }
-em { font-family: 'Barcode' !important; font-style: normal; font-size: 5rem; }
+.markdown-section em { font-family: 'Barcode' !important; font-style: normal; font-size: 5rem; }
 body, .content, .markdown-section { background: var(--bg) !important; color: var(--text) !important; }
 body::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9990;
@@ -56,3 +56,6 @@ button.sidebar-toggle, .sidebar-toggle-button { background: #111111 !important; 
 .search .matching-post, .search .results-panel { background: #111111 !important; color: #C8C8C8 !important; }
 .search mark, mark { background: transparent !important; color: #FFAF00 !important; font-size: inherit !important; padding: 0 !important; }
 .search h2, .search p { color: #C8C8C8 !important; }
+
+.search em, .search mark { font-family: 'WASTELAND', Georgia, serif !important; font-size: inherit !important; background: transparent !important; color: #FFAF00 !important; }
+button.sidebar-toggle { background: #2A2A2A !important; background-color: #2A2A2A !important; }
