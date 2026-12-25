@@ -22,12 +22,14 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .sidebar-nav a { color: var(--text) !important; text-decoration: none !important; padding: 5px 10px 5px 18px !important; letter-spacing: .5px !important; }
 
 a:hover { text-decoration: none !important; }
-.search, .search .input-wrap { background: var(--panel) !important; }
-.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: var(--panel) !important; color: #808080 !important; font-size: 20px !important; line-height: 1 !important; cursor: pointer !important; }
+.search, .search .input-wrap { background: var(--panel) !important; border-top: 1px solid #FFFFFF !important; border-bottom: 1px solid #FFFFFF !important; }
+.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: var(--panel) !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; cursor: pointer !important; }
 .search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
 .search input { background: #141414 !important; color: #FFFFFF !important; border: 1px solid #1F1F1F !important; border-radius: 4px !important; letter-spacing: 1px !important; }
 .search input::placeholder { color: #C8C8C8 !important; opacity: 1 !important; }
-.search .matching-post,.search .results-panel { background: var(--panel) !important; color: var(--text) !important; }
+.search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
+.search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
+.search .matching-post h2 mark,.search mark { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
 .search mark { background: transparent !important; color: var(--amber) !important; }
 .docsify-pagination-container { display: none !important; }
 .sidebar-toggle, .sidebar-toggle-button { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
