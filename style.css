@@ -59,3 +59,4 @@ button.sidebar-toggle, .sidebar-toggle-button { background: #111111 !important; 
 
 .search em, .search mark { font-family: 'WASTELAND', Georgia, serif !important; font-size: inherit !important; background: transparent !important; color: #FFAF00 !important; }
 button.sidebar-toggle { background: #2A2A2A !important; background-color: #2A2A2A !important; }
+button.sidebar-toggle { background: #111111 !important; background-color: #111111 !important; }
