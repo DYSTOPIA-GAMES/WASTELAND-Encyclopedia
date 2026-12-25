@@ -27,8 +27,12 @@ a:hover { text-decoration: none !important; }
 .search .matching-post,.search .results-panel { background: var(--panel) !important; color: var(--text) !important; }
 .search mark { background: transparent !important; color: var(--amber) !important; }
 .docsify-pagination-container { display: none !important; }
-.sidebar-toggle { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
+.sidebar-toggle, .sidebar-toggle-button { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
   padding: 8px !important; background: var(--panel) !important; border: 1px solid #1F1F1F !important;
   border-radius: 6px !important; box-shadow: none !important; }
-.sidebar-toggle span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
-.sidebar-toggle:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
+.sidebar-toggle span, .sidebar-toggle-button span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
+.sidebar-toggle:hover span, .sidebar-toggle-button:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
+
+:root { --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F; }
+.sidebar-nav li > p::before, .sidebar-nav .folder::before { content: "▸ "; color: #808080 !important; }
+.sidebar-nav li.open > p::before { content: "▾ "; color: #FFAF00 !important; }
