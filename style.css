@@ -203,3 +203,9 @@ body::before { background: radial-gradient(ellipse at center, transparent 35%, r
 .markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link, .markdown-section a, .sidebar-nav a:hover, .sidebar-nav li.active > a { color: #FFAF00 !important; }
 .markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link { filter: none !important; color: #FFAF00 !important; }
 body, .markdown-section p, .markdown-section li, .sidebar-nav a { color: #C8C8C8 !important; }
+.sidebar { background: #1A1A1A !important; position: relative; z-index: 9991 !important; }
+body::before { z-index: 1 !important; }
+.content { position: relative; z-index: 2 !important; }
+body::before { z-index: 0 !important; }
+.sidebar, .content { position: relative; z-index: 2 !important; }
+body::before { background: radial-gradient(ellipse 120% 120% at center, transparent 0%, transparent 40%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.30) 85%, rgba(0,0,0,0.45) 100%) !important; }
