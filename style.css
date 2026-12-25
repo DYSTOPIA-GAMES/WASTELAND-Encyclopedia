@@ -5,7 +5,7 @@
   --base-font-family: 'WASTELAND', Georgia, serif; --base-font-size: 18px; --base-line-height: 1.7;
   --link-color: var(--amber); --sidebar-background: var(--panel); --sidebar-name-color: var(--amber);
   --sidebar-nav-link-color: var(--text); --sidebar-nav-link-color--active: var(--amber);
-  --search-background: var(--panel); --code-theme-background: #1F1F1F; --code-theme-text: var(--amber);
+  --search-background: var(--panel); --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F; --code-theme-background: #1F1F1F; --code-theme-text: var(--amber);
 }
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 body, .content { background: var(--bg) !important; color: var(--text) !important; }
@@ -32,5 +32,3 @@ a:hover { text-decoration: none !important; }
   border-radius: 6px !important; box-shadow: none !important; }
 .sidebar-toggle span, .sidebar-toggle-button span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
 .sidebar-toggle:hover span, .sidebar-toggle-button:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-
-:root { --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F; }
