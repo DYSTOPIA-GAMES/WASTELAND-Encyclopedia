@@ -175,3 +175,15 @@ em {
     font-size: 5rem;
 }
 
+
+/* WASTELAND ModDB look, sidebar menu kept */
+body, .content, .markdown-section { background: #0A0A0A !important; color: #C8C8C8 !important; }
+.sidebar { background: #151515 !important; border-right: 1px solid #0F0F0F !important; box-shadow: 0 0 20px #000 !important; }
+.sidebar-nav a { color: #C8C8C8 !important; text-shadow: 0 0 6px #000, 0 0 20px rgba(0,0,0,0.5) !important; }
+.sidebar-nav a:hover, .sidebar-nav li.active > a { color: #FFAF00 !important; text-shadow: 0 0 6px red, 0 0 20px rgba(255,0,0,0.5) !important; }
+.app-name-link { color: #FFAF00 !important; text-shadow: 0 0 6px red, 0 0 20px rgba(255,0,0,0.5) !important; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3 { color: #FFAF00 !important; text-shadow: 0 0 6px red, 0 0 20px rgba(255,0,0,0.5) !important; border-bottom: 1px solid #2C2C2C !important; }
+.markdown-section p, .markdown-section li { text-shadow: 0 0 6px #000, 0 0 20px rgba(0,0,0,0.5) !important; }
+.markdown-section a { color: #FFAF00 !important; text-shadow: 0 0 6px red, 0 0 20px rgba(255,0,0,0.5) !important; }
+.markdown-section code, .markdown-section pre { background: #1F1F1F !important; color: #FFAF00 !important; border: 1px solid #0F0F0F !important; box-shadow: inset 0 1px 0 #2C2C2C, 0 0 10px #000 !important; }
+.search input { background: #1F1F1F !important; color: #FFAF00 !important; border: 1px solid #0F0F0F !important; }
