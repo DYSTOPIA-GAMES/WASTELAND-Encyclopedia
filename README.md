@@ -1,3 +1,3 @@
-<img src="WASTELAND.png" />
+![WASTELAND](WASTELAND.png)
 
 # WASTELAND Encyclopedia
