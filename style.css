@@ -32,7 +32,9 @@ a:hover { text-decoration: none !important; }
 .search .input-wrap { display: flex !important; align-items: center !important; background: #141414 !important; border: 1px solid #FFFFFF !important; border-radius: 6px !important; overflow: hidden !important; }
 .search input { flex: 1 !important; background: transparent !important; color: #FFFFFF !important; border: none !important; outline: none !important; padding: 10px 12px !important; font-size: 16px !important; letter-spacing: 1px !important; }
 .search input::placeholder { color: #808080 !important; opacity: 1 !important; }
-.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; }
+.search .clear-button svg { display: none !important; }
+.search .clear-button::after { content: 'X' !important; }
+.search .clear-button { box-shadow: none !important; border-radius: 0 !important; font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; }
 .search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
 .search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
 .search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
