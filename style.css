@@ -82,3 +82,5 @@ button.sidebar-toggle { background: linear-gradient(180deg, #1C1C1C, #111111) !i
 .sidebar { border-right: 1px solid #1F1F1F !important; box-shadow: 4px 0 24px rgba(0,0,0,0.8) !important; }
 .sidebar-toggle span { background-color: #808080 !important; box-shadow: none !important; }
 .sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red, 0 0 18px rgba(255,0,0,0.9) !important; }
+.sidebar-nav a:hover, .sidebar-nav li.active > a { background: transparent !important; transform: none !important; }
+.markdown-section { border: none !important; box-shadow: none !important; background: transparent !important; }
