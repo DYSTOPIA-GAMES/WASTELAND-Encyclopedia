@@ -10,6 +10,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script>
+        // Sidebar closed by default on desktop (body.close hides it in
+        // Docsify Themable); the hamburger button opens it. On mobile
+        // body.close means open, so it is not added there.
+        if (window.matchMedia('(min-width: 48em)').matches) {
+            document.body.classList.add('close');
+        }
+    </script>
     <div id="app">Please wait...</div>
     <script>
         window.$docsify = {
