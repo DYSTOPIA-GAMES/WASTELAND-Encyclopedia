@@ -1,3 +1,1 @@
-![WASTELAND](WASTELAND.png)
-
 # WASTELAND Encyclopedia
