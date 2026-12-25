@@ -75,3 +75,10 @@ button.sidebar-toggle { background: linear-gradient(180deg, #1C1C1C, #111111) !i
 .sidebar-toggle, button.sidebar-toggle { width: 36px !important; height: 36px !important; padding: 8px !important; border-radius: 6px !important; transition: all 0.2s ease !important; }
 .sidebar-toggle:hover, button.sidebar-toggle:hover { background: #2A1A00 !important; box-shadow: 0 0 12px red, 0 0 24px rgba(255,0,0,0.6) !important; }
 .sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red, 0 0 16px rgba(255,0,0,0.8) !important; }
+.sidebar-toggle span { box-shadow: none !important; }
+.sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red, 0 0 18px rgba(255,0,0,0.9) !important; }
+.sidebar-toggle:hover { background: #111111 !important; box-shadow: 0 0 12px red, 0 0 24px rgba(255,0,0,0.6) !important; border-color: #FFAF00 !important; }
+.sidebar, .search input, button.sidebar-toggle, .markdown-section h1, .markdown-section h2, .markdown-section h3 { border-color: #1F1F1F !important; }
+.sidebar { border-right: 1px solid #1F1F1F !important; box-shadow: 4px 0 24px rgba(0,0,0,0.8) !important; }
+.sidebar-toggle span { background-color: #808080 !important; box-shadow: none !important; }
+.sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red, 0 0 18px rgba(255,0,0,0.9) !important; }
