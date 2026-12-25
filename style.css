@@ -1,11 +1,14 @@
 @font-face { font-family: 'WASTELAND'; src: url("fonts/WASTELAND-Regular.ttf") format('truetype'); }
 :root {
-  --amber: #FFAF00; --bg: #0A0A0A; --panel: #111111; --text: #C8C8C8;
+  --amber: #FFAF00; --bg: #0A0A0A; --panel: #111111; --text: #C8C8C8; --mono-tint1: #808080;
   --theme-color: var(--amber); --base-background-color: var(--bg); --base-color: var(--text);
   --base-font-family: 'WASTELAND', Georgia, serif; --base-font-size: 18px; --base-line-height: 1.7;
   --link-color: var(--amber); --sidebar-background: var(--panel); --sidebar-name-color: var(--amber);
-  --sidebar-nav-link-color: var(--text); --sidebar-nav-link-color--active: var(--amber); --sidebar-nav-link-border-color--active: #FFFFFF; --sidebar-border-color: #FFFFFF;
-  --search-background: var(--panel); --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F; --code-theme-background: #1F1F1F; --code-theme-text: var(--amber);
+  --sidebar-nav-link-color: var(--text); --sidebar-nav-link-color--active: var(--amber);
+  --sidebar-nav-link-border-color--active: #FFFFFF; --sidebar-border-color: #FFFFFF;
+  --search-background: var(--panel); --search-result-keyword-background: transparent; --search-result-keyword-color: #FFAF00;
+  --sidebar-toggle-background: #111111; --sidebar-toggle-icon-color: #808080; --sidebar-toggle-border-color: #1F1F1F;
+  --code-theme-background: #1F1F1F; --code-theme-text: var(--amber);
 }
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 body, .content { background: var(--bg) !important; color: var(--text) !important; }
@@ -20,7 +23,6 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .markdown-section h1 { letter-spacing: 2px !important; border-bottom: 1px solid #1F1F1F !important; padding-bottom: 12px !important; }
 .app-name-link { letter-spacing: 2px !important; }
 .sidebar-nav a { color: var(--text) !important; text-decoration: none !important; padding: 5px 10px 5px 18px !important; letter-spacing: .5px !important; }
-
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
 .sidebar-toggle, .sidebar-toggle-button { position: fixed !important; z-index: 50 !important; width: 36px !important; height: 36px !important;
@@ -34,12 +36,8 @@ a:hover { text-decoration: none !important; }
 .search input::placeholder { color: #808080 !important; opacity: 1 !important; }
 .search .clear-button svg { display: none !important; }
 .search .clear-button::after { content: 'X' !important; }
-.search .clear-button { box-shadow: none !important; border-radius: 0 !important; font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; }
+.search .clear-button { font-family: 'WASTELAND', Georgia, serif !important; background: transparent !important; color: #808080 !important; font-size: 28px !important; line-height: 1 !important; padding: 0 12px !important; cursor: pointer !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
 .search .clear-button:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
 .search .matching-post,.search .results-panel { background: transparent !important; color: #FFFFFF !important; border: none !important; }
 .search .matching-post h2,.search .results-panel h2 { color: #FFFFFF !important; }
-.search mark { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-:root { --mono-tint1: #808080; }
-.search em,.search strong { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; font-style: normal !important; }
-.search .matching-post h2 .search-keyword,.search .results-panel .search-keyword { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-:root { --search-result-keyword-background: transparent; --search-result-keyword-color: #FFAF00; }
+.search em.search-keyword { background: transparent !important; color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; font-style: normal !important; }
