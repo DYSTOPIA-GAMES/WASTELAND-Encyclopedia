@@ -193,3 +193,9 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 @font-face { font-family: 'WASTELAND'; src: url("fonts/WASTELAND-Regular.ttf") format('truetype'); }
 .markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link { font-family: 'WASTELAND', serif !important; }
 body, .sidebar, .markdown-section, .search input { font-family: 'WASTELAND', Georgia, 'Times New Roman', serif !important; font-size: 18px; }
+.markdown-section h1, .markdown-section h1 *, .markdown-section h2, .markdown-section h2 *, .markdown-section h3, .markdown-section h3 *, .sidebar-nav a, .app-name-link { font-family: 'WASTELAND', Georgia, serif !important; }
+* { font-family: 'WASTELAND', Georgia, serif !important; }
+em { font-family: 'Barcode' !important; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link { color: #FFAF00 !important; text-shadow: none !important; filter: brightness(1.25) !important; }
+.markdown-section img { box-shadow: none !important; border: none !important; }
+body::before { background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.42) 100%), repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px) !important; }
