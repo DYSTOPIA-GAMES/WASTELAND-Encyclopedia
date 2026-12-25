@@ -52,3 +52,4 @@ body::before {
 a:hover, .markdown-section a:hover, .sidebar-nav a:hover { text-decoration: none !important; border-bottom: none !important; }
 .sidebar-toggle { background: #111111 !important; }
 .sidebar-toggle span { background-color: #FFAF00 !important; }
+button.sidebar-toggle, .sidebar-toggle-button { background: #111111 !important; background-color: #111111 !important; border: none !important; box-shadow: none !important; }
