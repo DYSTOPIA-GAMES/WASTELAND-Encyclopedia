@@ -187,3 +187,9 @@ body, .content, .markdown-section { background: #0A0A0A !important; color: #C8C8
 .markdown-section a { color: #FFAF00 !important; text-shadow: 0 0 6px red, 0 0 20px rgba(255,0,0,0.5) !important; }
 .markdown-section code, .markdown-section pre { background: #1F1F1F !important; color: #FFAF00 !important; border: 1px solid #0F0F0F !important; box-shadow: inset 0 1px 0 #2C2C2C, 0 0 10px #000 !important; }
 .search input { background: #1F1F1F !important; color: #FFAF00 !important; border: 1px solid #0F0F0F !important; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9990; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.42) 100%), repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px); }
+.markdown-section img { border: 1px solid #0F0F0F !important; box-shadow: 0 0 20px #000 !important; }
+.sidebar-toggle { background: #151515 !important; }
+@font-face { font-family: 'WASTELAND'; src: url("fonts/WASTELAND-Regular.ttf") format('truetype'); }
+.markdown-section h1, .markdown-section h2, .markdown-section h3, .app-name-link { font-family: 'WASTELAND', serif !important; }
+body, .sidebar, .markdown-section, .search input { font-family: 'WASTELAND', Georgia, 'Times New Roman', serif !important; font-size: 18px; }
