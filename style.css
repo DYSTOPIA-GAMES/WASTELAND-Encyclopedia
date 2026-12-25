@@ -8,7 +8,6 @@
   --bg: #0A0A0A;
   --panel: #111111;
   --text: #C8C8C8;
-  --cream: #FFF2CC;
   --gray: #808080;
   --line: #1F1F1F;
   --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
@@ -32,7 +31,7 @@
   --sidebar-nav-link-color: var(--text);
   --sidebar-nav-link-color--hover: var(--amber);
   --sidebar-nav-link-color--active: var(--amber);
-  --sidebar-nav-link-border-color--active: var(--cream);
+  --sidebar-nav-link-border-color--active: var(--text);
   /* Original v / > symbols: always the text gray #C8C8C8, never amber,
      in every state (the theme paints them amber when active/collapsed). */
   --sidebar-nav-pagelink-background: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
@@ -50,13 +49,13 @@
   --search-input-margin: 0;
   --search-input-background-color: #141414;
   --search-input-background-color--focus: #141414;
-  --search-input-border-color: var(--cream);
+  --search-input-border-color: var(--text);
   --search-input-border-width: 1px;
   --search-input-border-radius: 6px;
-  --search-input-color: var(--cream);
+  --search-input-color: var(--text);
   --search-input-placeholder-color: var(--gray);
-  --search-result-heading-color: var(--cream);
-  --search-result-item-color: var(--cream);
+  --search-result-heading-color: var(--text);
+  --search-result-item-color: var(--text);
   --search-result-item-border-width: 0;
   --search-result-item-border-color: transparent;
   --search-result-keyword-background: transparent;
@@ -93,6 +92,16 @@ body::before {
   text-decoration: none !important;
   padding: 5px 10px 5px 18px !important;
   letter-spacing: .5px !important;
+}
+
+/* Category chevron follows the real state: > when collapsed, v when open.
+   The theme alone paints v on every category link (its --loaded state),
+   even while the children are hidden. Color stays the text gray. */
+.sidebar-nav li.folder:not(.open) > a {
+  background: var(--sidebar-nav-pagelink-background--collapse) !important;
+}
+.sidebar-nav li.folder.open > a {
+  background: var(--sidebar-nav-pagelink-background--active) !important;
 }
 
 /* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
@@ -132,7 +141,7 @@ a:hover { text-decoration: none !important; }
 .sidebar-toggle:hover .sidebar-toggle-button { color: var(--amber) !important; }
 .sidebar-toggle:hover span { box-shadow: var(--glow) !important; }
 
-/* Search: one cream border around the whole bar, nothing else. */
+/* Search: one gray border around the whole bar, nothing else. */
 .sidebar .search {
   margin: 16px !important;
   padding: 0 !important;
@@ -145,7 +154,7 @@ a:hover { text-decoration: none !important; }
   align-items: center !important;
   margin: 0 !important;
   background: #141414 !important;
-  border: 1px solid var(--cream) !important;
+  border: 1px solid var(--text) !important;
   border-radius: 6px !important;
   overflow: hidden !important;
 }
@@ -155,7 +164,7 @@ a:hover { text-decoration: none !important; }
   min-width: 0 !important;
   background: transparent !important;
   background-image: none !important;
-  color: var(--cream) !important;
+  color: var(--text) !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
@@ -191,15 +200,15 @@ a:hover { text-decoration: none !important; }
   text-shadow: var(--glow) !important;
 }
 
-/* Results: cream text, no panel, no line under the result. */
+/* Results: gray text, no panel, no line under the result. */
 .sidebar .search .results-panel,
 .sidebar .search .matching-post {
   background: transparent !important;
-  color: var(--cream) !important;
+  color: var(--text) !important;
   border: none !important;
 }
-.sidebar .search .matching-post h2 { color: var(--cream) !important; text-shadow: none !important; }
-.sidebar .search .matching-post p { color: var(--cream) !important; }
+.sidebar .search .matching-post h2 { color: var(--text) !important; text-shadow: none !important; }
+.sidebar .search .matching-post p { color: var(--text) !important; }
 .sidebar .search .matching-post p:empty { display: none !important; }
 
 /* The found word, in the title and in the snippet: amber with red glow. */
