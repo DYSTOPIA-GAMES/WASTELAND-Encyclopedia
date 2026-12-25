@@ -10,17 +10,19 @@
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 body, .content { background: var(--bg) !important; color: var(--text) !important; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 30;
-  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0,0,0,0.35) 75%, rgba(0,0,0,0.70) 100%); }
+  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0,0,0,.35) 75%, rgba(0,0,0,.70) 100%); }
 .sidebar { background: linear-gradient(180deg,#161616,#0D0D0D) !important; border-right: 1px solid #1F1F1F !important; z-index: 40 !important; }
 .markdown-section { background: transparent !important; border: none !important; box-shadow: none !important; color: var(--text) !important; }
 .markdown-section::before { content: ""; display: block; height: 220px; background: url("images/WASTELAND.png") center/contain no-repeat; margin-bottom: 20px; }
 .markdown-section h1,.markdown-section h2,.markdown-section h3,.app-name-link,.markdown-section a,
 .sidebar-nav a:hover,.sidebar-nav li.active>a { color: var(--amber) !important;
   text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.85),0 0 34px rgba(255,0,0,.55),0 0 52px rgba(255,0,0,.35) !important; }
-.sidebar-nav a { color: var(--text) !important; background: transparent !important; text-decoration: none !important; }
+.markdown-section h1 { letter-spacing: 2px !important; border-bottom: 1px solid #1F1F1F !important; padding-bottom: 12px !important; }
+.app-name-link { letter-spacing: 2px !important; }
+.sidebar-nav a { color: var(--text) !important; background: transparent !important; text-decoration: none !important; padding: 5px 10px !important; letter-spacing: .5px !important; }
 .sidebar-nav a:hover,.sidebar-nav li.active>a { background: transparent !important; }
 a:hover { text-decoration: none !important; }
-.search input { background: #141414 !important; color: #FFFFFF !important; border: 1px solid #1F1F1F !important; }
+.search input { background: #141414 !important; color: #FFFFFF !important; border: 1px solid #1F1F1F !important; border-radius: 4px !important; letter-spacing: 1px !important; }
 .search input::placeholder { color: #C8C8C8 !important; opacity: 1 !important; }
 .search .matching-post,.search .results-panel { background: var(--panel) !important; color: var(--text) !important; }
 .search mark { background: transparent !important; color: var(--amber) !important; }
@@ -30,10 +32,3 @@ a:hover { text-decoration: none !important; }
   border-radius: 6px !important; box-shadow: none !important; }
 .sidebar-toggle span { background-color: #808080 !important; box-shadow: none !important; height: 3px !important; }
 .sidebar-toggle:hover span { background-color: var(--amber) !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
-.sidebar-nav a { padding: 5px 10px !important; letter-spacing: 0.5px !important; }
-.app-name-link { letter-spacing: 2px !important; }
-.markdown-section h1 { letter-spacing: 2px !important; border-bottom: 1px solid #1F1F1F !important; padding-bottom: 12px !important; }
-.search input { border-radius: 4px !important; letter-spacing: 1px !important; }
-*:hover { background: transparent !important; transform: none !important; box-shadow: none !important; text-decoration: none !important; }
-.sidebar-nav a:hover { color: #FFAF00 !important; text-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.85) !important; }
-.sidebar-toggle:hover span { background-color: #FFAF00 !important; box-shadow: 0 0 8px red,0 0 18px rgba(255,0,0,.9) !important; }
