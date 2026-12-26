@@ -140,10 +140,18 @@ body::before {
   box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
   /* Scrollbar stays anchored on the RIGHT edge of the board where it
-     always was, much wider toward the left (24px). */
+     always was, much wider toward the left (24px).
+     No scrollbar-width / scrollbar-color here: in Chrome, setting
+     either standard property makes it ignore ::-webkit-scrollbar
+     entirely, which left the thin default overlay bar. The standard
+     properties are kept for Firefox only, below. */
   overflow-y: scroll !important;
-  scrollbar-width: auto;
-  scrollbar-color: #555555 #0A0A0A;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .sidebar {
+    scrollbar-width: auto;
+    scrollbar-color: #555555 #0A0A0A;
+  }
 }
 .sidebar::-webkit-scrollbar { width: 24px; }
 .sidebar::-webkit-scrollbar-track {
