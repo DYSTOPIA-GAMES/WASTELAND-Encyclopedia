@@ -3,44 +3,42 @@
   src: url("fonts/WASTELAND-Regular.ttf") format('truetype');
 }
 
+/* =====================================================================
+   WASTELAND ENCYCLOPEDIA -- THE MONOLITH
+   Restarted from zero. Every previous design erased: no HUD brackets,
+   no hazard stripes, no telemetry labels, no rivets, no barcode ticks.
+   One fresh identity: a sealed memorial of black stone. Vast dark,
+   hairlines, engraved numbered sectors, a single seam of amber light
+   leaking down the blast-door edge, the rad mark sealed in a ring.
+   Epure, military, dystopic, post-nuclear. Amber #FFAF00 with the
+   red glow, always. No scanlines, no yellow wash, no selector
+   background, symbols always gray.
+   ===================================================================== */
 :root {
   --amber: #FFAF00;
-  --bg: #0A0A0A;
-  --panel: #111111;
+  --bg: #030303;
+  --stone: #0A0A0A;
   --text: #C8C8C8;
-  --gray: #808080;
-  --line: #1F1F1F;
-  --panel-hi: #1C1C1C;
-  --panel-lo: #0C0C0C;
-  --panel-face: linear-gradient(180deg, var(--panel-hi), var(--panel) 45%, var(--panel-lo));
-  --raised: inset 0 1px 0 rgba(200, 200, 200, .08), 0 10px 28px rgba(0, 0, 0, .65);
-  --recessed: inset 0 2px 8px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(200, 200, 200, .06), 0 1px 0 rgba(200, 200, 200, .05);
-  /* Left board: one depth language for the whole sidebar panel. */
-  --board-edge: #2B2B2B;
-  --board-face:
-    radial-gradient(ellipse 145% 36% at 50% -4%, rgba(200, 200, 200, .06), transparent 68%),
-    linear-gradient(90deg, rgba(200, 200, 200, .07), transparent 16%, transparent 80%, rgba(0, 0, 0, .62)),
-    linear-gradient(180deg, #212121, #151515 34%, #0E0E0E 68%, #070707);
-  --board-shadow:
-    inset 1px 0 0 rgba(200, 200, 200, .10),
-    inset -1px 0 0 rgba(200, 200, 200, .14),
-    inset 0 1px 0 rgba(200, 200, 200, .08),
-    inset -20px 0 34px rgba(0, 0, 0, .58),
-    26px 0 52px rgba(0, 0, 0, .80);
-  --plate-face:
-    radial-gradient(ellipse 120% 130% at 50% 0%, rgba(200, 200, 200, .055), transparent 70%),
-    linear-gradient(180deg, #232323, #161616 55%, #0D0D0D);
-  --plate-shadow:
-    inset 0 1px 0 rgba(200, 200, 200, .14),
-    inset 0 -1px 0 rgba(0, 0, 0, .85),
-    inset 1px 0 0 rgba(200, 200, 200, .05),
-    inset -1px 0 0 rgba(0, 0, 0, .55),
-    0 14px 30px rgba(0, 0, 0, .72);
-  --item-shadow:
-    inset 0 1px 0 rgba(200, 200, 200, .055),
-    inset 0 -1px 0 rgba(0, 0, 0, .60),
-    0 3px 8px rgba(0, 0, 0, .38);
+  --gray: #7A7A7A;
+  --line: #1E1E1E;
+  --edge: #2C2C2C;
   --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
+
+  /* One quiet stone face for every left panel: title, search, index.
+     A cold light grazing the top, darkness pooling at the bottom,
+     one amber hairline segment centered on the top edge. */
+  --panel:
+    linear-gradient(90deg, transparent 38%, rgba(255,175,0,.55) 50%, transparent 62%) left top / 100% 1px no-repeat,
+    radial-gradient(ellipse 130% 90% at 50% -20%, rgba(215,225,235,.05), transparent 62%),
+    linear-gradient(180deg, #101010, #0A0A0A 54%, #060606);
+  --panel-shadow:
+    inset 0 1px 0 rgba(230,230,230,.10),
+    inset 0 -1px 0 rgba(0,0,0,.95),
+    inset 0 0 46px rgba(0,0,0,.55),
+    0 26px 52px rgba(0,0,0,.88);
+  --sunken:
+    inset 0 4px 14px rgba(0,0,0,.95),
+    inset 0 -1px 0 rgba(200,200,200,.07);
 
   /* Docsify Themable variables: set the theme itself, do not fight it. */
   --theme-color: var(--amber);
@@ -54,9 +52,8 @@
   --link-color: var(--amber);
   --code-theme-background: var(--line);
   --code-theme-text: var(--amber);
-
-  --sidebar-background: var(--panel);
-  --sidebar-border-color: var(--board-edge);
+  --sidebar-background: var(--stone);
+  --sidebar-border-color: var(--edge);
   --sidebar-padding: 0 18px;
   --sidebar-name-margin: 0;
   --sidebar-nav-margin: 0 0 26px;
@@ -71,27 +68,25 @@
   --sidebar-nav-pagelink-background--loaded: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
   --sidebar-nav-pagelink-background--active: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
   --sidebar-nav-pagelink-background--collapse: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
-
-  --sidebar-toggle-background: var(--panel-face);
+  --sidebar-toggle-background: var(--stone);
   --sidebar-toggle-icon-color: var(--text);
-  --sidebar-toggle-border-color: var(--line);
+  --sidebar-toggle-border-color: var(--edge);
   --sidebar-toggle-border-width: 1px;
-  --sidebar-toggle-border-radius: 6px;
+  --sidebar-toggle-border-radius: 2px;
   --sidebar-toggle-width: 48px;
   --sidebar-toggle-height: 40px;
   --sidebar-toggle-icon-width: 20px;
   --sidebar-toggle-icon-height: 14px;
   --sidebar-toggle-icon-stroke-width: 4px;
-
   --search-background: transparent;
   --search-margin: 16px;
   --search-padding: 0;
   --search-input-margin: 0;
-  --search-input-background-color: #141414;
-  --search-input-background-color--focus: #141414;
+  --search-input-background-color: #050505;
+  --search-input-background-color--focus: #050505;
   --search-input-border-color: var(--text);
   --search-input-border-width: 1px;
-  --search-input-border-radius: 8px;
+  --search-input-border-radius: 2px;
   --search-input-color: var(--text);
   --search-input-placeholder-color: var(--gray);
   --search-result-heading-color: var(--text);
@@ -107,133 +102,194 @@
 
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 
+/* The void: monolith black, one cold shaft from above, embers
+   breathing far below the floor. Nothing else. */
 body {
-  background: var(--bg) !important;
+  background:
+    radial-gradient(ellipse 58% 34% at 72% -6%, rgba(215,225,235,.05), transparent 68%),
+    radial-gradient(ellipse 92% 38% at 50% 116%, rgba(255,80,0,.11), rgba(160,20,0,.04) 48%, transparent 72%),
+    linear-gradient(180deg, #060606, var(--bg) 44%, #010101) !important;
   color: var(--text) !important;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-.content {
-  background:
-    radial-gradient(ellipse 75% 55% at 50% 18%, rgba(255, 175, 0, .07), transparent 65%),
-    radial-gradient(ellipse 120% 90% at 50% 0%, #161616, transparent 70%),
-    linear-gradient(180deg, #101010, var(--bg) 55%, #060606) !important;
-  color: var(--text) !important;
-}
-
-/* Soft vignette, behind the sidebar. */
+/* Hard vignette, behind the sidebar. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 30;
-  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
+  background: radial-gradient(ellipse 118% 118% at 60% center, transparent 52%, rgba(0,0,0,.62) 85%, rgba(0,0,0,.95) 100%);
+}
+/* The reactor seal, colossal and faint, pressed into the far wall. */
+body::after {
+  content: '\2622';
+  position: fixed;
+  right: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 72vh;
+  line-height: 1;
+  color: rgba(255,175,0,.033);
+  text-shadow: 0 0 110px rgba(255,60,0,.07);
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* Left board: layered gray/black face, no yellow wash, a lit left edge,
-   a darkened right edge rolling into the content, and a deep cast shadow.
-   It sits above the vignette so nothing darkens it. */
+/* Content chamber: bare concrete, side darkness, cold light pool. */
+.content {
+  background:
+    radial-gradient(ellipse 52% 24% at 50% 0%, rgba(220,228,238,.09), transparent 70%),
+    radial-gradient(ellipse 78% 30% at 50% 114%, rgba(255,80,0,.11), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(200,200,200,.013) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(0,0,0,.94), transparent 16%, transparent 84%, rgba(0,0,0,.94)),
+    linear-gradient(180deg, #090909, #050505 52%, #020202) !important;
+  color: var(--text) !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* ---- The monolith sidebar ------------------------------------------ */
+/* Solid black stone. Down its right edge runs one seam of amber
+   light, bright at the middle, dying at both ends: light leaking
+   through the crack of a sealed blast door. */
 .sidebar {
-  background: var(--board-face) !important;
-  border-right: 1px solid var(--board-edge) !important;
-  box-shadow: var(--board-shadow) !important;
+  background:
+    linear-gradient(180deg, transparent 4%, rgba(255,175,0,.16) 30%, rgba(255,175,0,.55) 50%, rgba(255,175,0,.16) 70%, transparent 96%) right top / 2px 100% no-repeat,
+    radial-gradient(ellipse 120% 30% at 50% -4%, rgba(215,225,235,.05), transparent 66%),
+    linear-gradient(0deg, rgba(255,90,0,.04), transparent 26%),
+    linear-gradient(90deg, rgba(220,220,220,.035), transparent 30%, transparent 78%, rgba(0,0,0,.66)),
+    linear-gradient(180deg, #111111, #090909 48%, #050505) !important;
+  border-right: 1px solid #000 !important;
+  box-shadow:
+    inset 1px 0 0 rgba(230,230,230,.10),
+    inset -16px 0 34px rgba(0,0,0,.74),
+    32px 0 64px rgba(0,0,0,.95),
+    84px 0 140px rgba(0,0,0,.58) !important;
   z-index: 40 !important;
-  /* Scrollbar stays anchored on the RIGHT edge of the board where it
-     always was, wider toward the left (14px). */
   overflow-y: scroll !important;
 }
-/* The Docsify Themable theme itself forces the thin bar:
-     body:not([data-platform^=Mac]) * { scrollbar-width: thin;
-       scrollbar-color: ... }
-     body:not([data-platform^=Mac]) .sidebar::-webkit-scrollbar
-       { width: 5px }
-   The standard properties on * make Chrome ignore the WebKit rules,
-   and the theme width rule outranks a plain .sidebar rule. These
-   overrides match the theme selector exactly (this file loads after
-   the theme, so equal specificity wins) and reset the standard
-   properties to auto so Chrome uses the 14px WebKit bar. */
+/* Slider bar, kept exactly as settled: dark, square, slightly
+   rounded, 14px on the right edge. The theme forces its thin bar;
+   match its selector, this file loads after it so equal
+   specificity wins. Standard props reset to auto so Chrome uses
+   the WebKit bar. */
 body:not([data-platform^="Mac"]) .sidebar {
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar { width: 14px; }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-track {
-  background: linear-gradient(180deg, #141414, #080808);
-  border-left: 1px solid var(--board-edge);
-  box-shadow: inset 2px 0 5px rgba(0, 0, 0, .85);
+  background: linear-gradient(180deg, #101010, #050505);
+  border-left: 1px solid var(--line);
+  box-shadow: inset 2px 0 6px rgba(0,0,0,.9);
 }
-/* Square dark somber thumb: dark gray gradient, one subtle top
-   highlight, corners only slightly rounded (3px). No amber, no glow. */
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3D3D3D, #2A2A2A 55%, #1C1C1C);
-  border: 2px solid #0A0A0A;
+  background: linear-gradient(90deg, #3D3D3D, #2A2A2A 48%, #1C1C1C);
+  border: 2px solid #060606;
   border-radius: 3px;
-  box-shadow:
-    inset 0 1px 0 rgba(200, 200, 200, .18),
-    inset 0 -1px 0 rgba(0, 0, 0, .70);
+  box-shadow: inset 0 1px 0 rgba(200,200,200,.16);
 }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #4A4A4A, #333333 55%, #222222);
-  box-shadow:
-    inset 0 1px 0 rgba(200, 200, 200, .28),
-    inset 0 -1px 0 rgba(0, 0, 0, .70);
+  background: linear-gradient(90deg, #4A4A4A, #333333 48%, #222222);
 }
 @supports not selector(::-webkit-scrollbar) {
   body:not([data-platform^="Mac"]) .sidebar {
     scrollbar-width: auto;
-    scrollbar-color: #333333 #0A0A0A;
+    scrollbar-color: #333333 #060606;
   }
 }
 
-/* Titles are always centered: sidebar app name and article headings.
-   The app name sits on a raised plaque at the top of the board. */
+/* ---- Title stone: the rad sealed in a ring, above the name --------- */
 .sidebar .app-name {
-  margin: 22px 0 18px !important;
-  padding: 20px 12px 18px !important;
-  background: var(--plate-face) !important;
-  border: 1px solid var(--board-edge) !important;
-  border-radius: 10px !important;
-  box-shadow: var(--plate-shadow) !important;
+  margin: 24px 0 18px !important;
+  padding: 34px 16px 28px !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--panel-shadow) !important;
   text-align: center !important;
+}
+.sidebar .app-name::before {
+  content: '\2622';
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(255,175,0,.45);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(255,60,0,.28), inset 0 0 22px rgba(255,60,0,.16);
+  color: var(--amber);
+  text-shadow: var(--glow);
+  font-size: 42px;
+  line-height: 78px;
+  text-align: center;
+}
+.sidebar .app-name::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 24px 6px 0;
+  background: linear-gradient(90deg, transparent, rgba(255,175,0,.65) 50%, transparent);
 }
 .app-name-link {
   display: block !important;
-  letter-spacing: 2px !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
   text-align: center !important;
-  text-indent: 2px !important;
+  text-indent: 4px !important;
+  line-height: 1.45 !important;
 }
 .markdown-section h1, .markdown-section h2, .markdown-section h3 {
   text-align: center !important;
+  text-transform: uppercase !important;
 }
 
-/* All three left panels share one look: the categories panel is the
-   same raised plaque as the app-name title plaque and the search
-   panel above it -- same plate face, same board edge, same 10px
-   radius, same plate shadow. Each item is a subtle plate inside it.
-   Hover/active change only the text to amber glow: no selector
-   background, no yellow line. The item plate background stays
-   FULL WIDTH on the li -- never shrunk -- while the link itself
-   is transparent and fit-content, so hover/click only trigger
-   really on the text, never on the wide empty zone beside it.
-   Item panels are half their former height: tight line-height
-   and padding, text left and vertically centered in the panel.
-   Subcategories get NO second panel of their own -- the parent
-   category panel simply grows taller to contain them. */
+/* ---- Index stone: engraved numbered sectors ------------------------ */
+/* Hover/active change only the text to amber glow: no selector.
+   Item background FULL WIDTH on the li; link transparent fit-content
+   so hover/click trigger only really on the text. Half-height items,
+   text left and vertically centered. Subcategories get no second
+   panel: the parent category grows taller to contain them. */
 .sidebar-nav {
-  padding: 8px !important;
-  background: var(--plate-face) !important;
-  border: 1px solid var(--board-edge) !important;
-  border-radius: 10px !important;
-  box-shadow: var(--plate-shadow) !important;
+  padding: 14px 12px 12px !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--panel-shadow) !important;
 }
+.sidebar-nav > ul { counter-reset: sector !important; }
+.sidebar-nav > ul > li { counter-increment: sector !important; }
+.sidebar-nav > ul > li::after {
+  content: counter(sector, decimal-leading-zero);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: rgba(200,200,200,.30);
+  font-size: 10px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+.sidebar-nav > ul > li.active::after { color: rgba(255,175,0,.75); }
 .sidebar-nav li {
-  margin: 3px 0 !important;
+  position: relative !important;
+  margin: 4px 0 !important;
   line-height: 1.15 !important;
-  background-color: rgba(200, 200, 200, .028) !important;
-  border: 1px solid rgba(200, 200, 200, .045) !important;
-  border-radius: 6px !important;
-  box-shadow: var(--item-shadow) !important;
+  background: linear-gradient(180deg, #141414, #0C0C0C 55%, #080808) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid #2C2C2C !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(200,200,200,.06), inset 0 -1px 0 rgba(0,0,0,.9), 0 4px 10px rgba(0,0,0,.55) !important;
+  transition: border-left-color .16s ease, box-shadow .16s ease !important;
+}
+.sidebar-nav li:hover {
+  border-left-color: rgba(255,175,0,.85) !important;
+  box-shadow: inset 0 1px 0 rgba(200,200,200,.08), inset 4px 0 12px rgba(255,120,0,.11), 0 6px 16px rgba(0,0,0,.7) !important;
+}
+.sidebar-nav li.active {
+  border-left-color: var(--amber) !important;
+  box-shadow: inset 0 1px 0 rgba(200,200,200,.08), inset 5px 0 16px rgba(255,120,0,.18), inset 0 0 22px rgba(0,0,0,.6) !important;
 }
 .sidebar-nav a {
   display: inline-flex !important;
@@ -243,25 +299,27 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   color: var(--text) !important;
   text-decoration: none !important;
   margin: 0 !important;
-  padding: 2px 6px 2px 24px !important;
+  padding: 4px 6px 4px 26px !important;
   line-height: 1.15 !important;
   text-align: left !important;
   vertical-align: middle !important;
-  letter-spacing: .5px !important;
+  letter-spacing: 1.8px !important;
+  text-transform: uppercase !important;
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .90) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.92) !important;
+  transition: color .16s ease, text-shadow .16s ease, transform .16s ease !important;
 }
+.sidebar-nav a:hover { transform: translateX(3px) !important; }
 .sidebar-nav ul ul {
   margin: 0 0 0 16px !important;
-  padding: 0 8px 4px 6px !important;
+  padding: 2px 8px 6px 8px !important;
   border: none !important;
+  border-left: 1px solid rgba(255,175,0,.22) !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-/* Children live inside the parent category panel, which grows to
-   contain them: no nested plate, border or shadow of their own. */
 .sidebar-nav ul ul li {
   margin: 0 !important;
   background: transparent !important;
@@ -270,10 +328,7 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-
-/* Category chevron follows the real state: > when collapsed, v when open.
-   The theme alone paints v on every category link (its --loaded state),
-   even while the children are hidden. Color stays the text gray. */
+/* Chevron follows real state: > collapsed, v open. Always gray. */
 .sidebar-nav li.folder:not(.open) > a {
   background: var(--sidebar-nav-pagelink-background--collapse) !important;
   background-color: transparent !important;
@@ -283,7 +338,7 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   background-color: transparent !important;
 }
 
-/* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
+/* Amber with red glow, always. */
 .markdown-section h1, .markdown-section h2, .markdown-section h3,
 .markdown-section a, .app-name-link,
 .sidebar-nav a:hover, .sidebar-nav li.active > a {
@@ -292,83 +347,182 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   text-decoration: none !important;
 }
 
+/* ---- The archive page ---------------------------------------------- */
 .markdown-section {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(220,228,238,.022), transparent 26%, rgba(255,80,0,.018)) !important;
+  border-left: 1px solid rgba(200,200,200,.06) !important;
+  border-right: 1px solid rgba(0,0,0,.85) !important;
+  box-shadow: 0 0 90px rgba(0,0,0,.7) !important;
   color: var(--text) !important;
-  /* Body text stays left aligned; only titles above are centered. */
   text-align: left !important;
+  max-width: 940px !important;
+  margin: 0 auto !important;
+  padding: 58px 68px 120px !important;
+  font-size: 18px !important;
+  line-height: 1.78 !important;
+  letter-spacing: .2px !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.9) !important;
+  position: relative !important;
+  z-index: 1 !important;
 }
-
+.markdown-section p { margin: 0 0 1.15em !important; }
+/* Logo rising out of the dark, ember halo behind the steel. */
 .markdown-section::before {
   content: "";
   display: block;
-  height: 220px;
+  height: 286px;
   background: url("images/WASTELAND.png") center / contain no-repeat;
-  margin-bottom: 20px;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .85));
+  margin-bottom: 28px;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,.97)) drop-shadow(0 30px 50px rgba(0,0,0,.9)) drop-shadow(0 0 44px rgba(255,110,0,.20));
 }
-
 .markdown-section h1 {
-  letter-spacing: 2px !important;
-  text-indent: 2px !important;
-  border-bottom: 1px solid transparent !important;
-  border-image: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent) 1 !important;
-  padding-bottom: 12px !important;
+  font-size: 2.6em !important;
+  margin: .26em 0 .95em !important;
+  line-height: 1.14 !important;
+  letter-spacing: 4px !important;
+  text-indent: 4px !important;
+  border-bottom: none !important;
+  padding-bottom: 26px !important;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,175,0,.8), transparent) center bottom / 240px 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--edge) 14%, var(--edge) 86%, transparent) left calc(100% - 5px) / 100% 1px no-repeat !important;
+}
+.markdown-section h2 {
+  font-size: 1.7em !important;
+  margin: 1.6em 0 .7em !important;
+  letter-spacing: 2.5px !important;
+  text-indent: 2.5px !important;
+  padding-bottom: 14px !important;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,175,0,.7), transparent) center bottom / 76px 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--line) 24%, var(--line) 76%, transparent) left calc(100% - 4px) / 100% 1px no-repeat !important;
+}
+.markdown-section h3 {
+  font-size: 1.22em !important;
+  margin: 1.35em 0 .55em !important;
+  letter-spacing: 1.8px !important;
+  text-indent: 1.8px !important;
+}
+.markdown-section a {
+  border-bottom: 1px solid rgba(255,175,0,.32) !important;
+  transition: border-color .16s ease !important;
+}
+.markdown-section a:hover { border-bottom-color: var(--amber) !important; }
+.markdown-section img {
+  border: 1px solid var(--edge) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 26px 54px rgba(0,0,0,.92) !important;
+}
+.markdown-section hr {
+  border: none !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, var(--edge) 20%, rgba(255,175,0,.55) 50%, var(--edge) 80%, transparent) !important;
+  margin: 2.4em 0 !important;
+}
+.markdown-section table {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  box-shadow: var(--panel-shadow) !important;
+}
+.markdown-section th, .markdown-section td {
+  border: 1px solid var(--line) !important;
+  padding: 9px 12px !important;
+  text-align: left !important;
+}
+.markdown-section tbody tr:nth-child(even) td { background: rgba(200,200,200,.026) !important; }
+.markdown-section th {
+  color: var(--amber) !important;
+  text-shadow: var(--glow) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.2px !important;
+  background: rgba(0,0,0,.5) !important;
+  border-bottom: 1px solid rgba(255,175,0,.55) !important;
+}
+::selection { background: rgba(255,175,0,.32) !important; color: var(--text) !important; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 1px solid var(--amber) !important;
+  outline-offset: 3px !important;
+}
+/* One small seal closing every page. Nothing more. */
+.markdown-section::after {
+  content: '\2622';
+  display: block;
+  margin-top: 96px;
+  padding-top: 30px;
+  text-align: center;
+  color: var(--amber);
+  text-shadow: var(--glow);
+  font-size: 26px;
+  line-height: 1;
+  background: linear-gradient(90deg, transparent, var(--edge) 18%, rgba(255,175,0,.5) 50%, var(--edge) 82%, transparent) left top / 100% 1px no-repeat;
 }
 
-/* Code and quotes: recessed panels with a lit top edge, same depth language. */
+/* Code and quotes: sunken cells, one amber edge. */
 .markdown-section pre, .markdown-section blockquote {
-  background: linear-gradient(180deg, #141414, #0C0C0C) !important;
+  background: linear-gradient(180deg, #0B0B0B, #050505) !important;
+  border: 1px solid var(--edge) !important;
+  border-left: 3px solid var(--amber) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--sunken), 0 16px 34px rgba(0,0,0,.72) !important;
+  padding: 18px 22px !important;
+}
+.markdown-section code {
+  background: #050505 !important;
+  color: var(--amber) !important;
   border: 1px solid var(--line) !important;
-  border-radius: 6px !important;
-  box-shadow: var(--recessed) !important;
+  border-radius: 2px !important;
+  padding: 1px 6px !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.88) !important;
 }
 
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
-
-/* Docsify loading progress bar (.progress, created by docsify.js):
-   hidden completely, no yellow line at the top on refresh. */
+/* Docsify loading progress bar: hidden, no yellow line on refresh. */
 .progress { display: none !important; }
 
-/* Hamburger: above the vignette (theme z-index 11 sat under its 30, which
-   darkened the bars), thick gray bars at rest, amber at the same --glow
-   intensity on hover only. */
+/* Hamburger: dark stone button above the vignette, thick gray bars,
+   amber/red glow on hover only. */
 .sidebar-toggle { z-index: 50 !important; }
-.sidebar-toggle .sidebar-toggle-button { box-shadow: var(--raised) !important; }
-.sidebar-toggle span { border-radius: 2px !important; }
+.sidebar-toggle .sidebar-toggle-button {
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--panel-shadow) !important;
+}
+.sidebar-toggle span {
+  border-radius: 1px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.92) !important;
+}
 .sidebar-toggle:hover .sidebar-toggle-button { color: var(--amber) !important; }
 .sidebar-toggle:hover span { box-shadow: var(--glow) !important; }
 
-/* Search: the background panel behind the bar is the same raised
-   plaque as the app-name title plaque: same plate face, same board
-   edge, same 10px radius, same plate shadow. The typing field is
-   recessed inside that plaque, with the one gray border and gray
-   text kept. Results open inside the same plaque. */
+/* ---- Search stone --------------------------------------------------- */
 .sidebar .search {
   margin: 0 0 18px !important;
-  padding: 8px !important;
-  background: var(--plate-face) !important;
-  border: 1px solid var(--board-edge) !important;
-  border-radius: 10px !important;
-  box-shadow: var(--plate-shadow) !important;
+  padding: 14px 12px 12px !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--panel-shadow) !important;
 }
-
 .sidebar .search .input-wrap {
   display: flex !important;
   align-items: center !important;
   margin: 0 !important;
-  background:
-    radial-gradient(ellipse 120% 160% at 50% 0%, rgba(200, 200, 200, .04), transparent 70%),
-    linear-gradient(180deg, #070707, #101010 55%, #181818) !important;
+  background: linear-gradient(180deg, #030303, #090909) !important;
   border: 1px solid var(--text) !important;
-  border-radius: 8px !important;
-  box-shadow: var(--recessed) !important;
+  border-radius: 2px !important;
+  box-shadow: var(--sunken) !important;
   overflow: hidden !important;
+  transition: border-color .16s ease, box-shadow .16s ease !important;
 }
-
+.sidebar .search .input-wrap:focus-within {
+  border-color: var(--amber) !important;
+  box-shadow: var(--sunken), 0 0 0 1px rgba(255,175,0,.5), 0 0 22px rgba(255,60,0,.34) !important;
+}
 .sidebar .search input[type="search"] {
   flex: 1 !important;
   min-width: 0 !important;
@@ -383,16 +537,13 @@ a:hover { text-decoration: none !important; }
   letter-spacing: 1px !important;
   appearance: none !important;
 }
-
 .sidebar .search input[type="search"]:focus {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
 }
-
 .sidebar .search input[type="search"]::placeholder { color: var(--gray) !important; opacity: 1 !important; }
-
-/* Big X in the WASTELAND font, no circle (the theme SVG is hidden). */
+/* Big X in the WASTELAND font, no circle (theme SVG hidden). */
 .sidebar .search .clear-button svg { display: none !important; }
 .sidebar .search .clear-button::after { content: 'X' !important; }
 .sidebar .search .clear-button {
@@ -402,19 +553,17 @@ a:hover { text-decoration: none !important; }
   line-height: 1 !important;
   padding: 0 12px !important;
   border: none !important;
-  border-left: 1px solid rgba(200, 200, 200, .12) !important;
+  border-left: 1px solid rgba(200,200,200,.14) !important;
   box-shadow: none !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .90) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.92) !important;
   cursor: pointer !important;
+  transition: color .16s ease, text-shadow .16s ease !important;
 }
 .sidebar .search .clear-button:hover {
   color: var(--amber) !important;
   text-shadow: var(--glow) !important;
 }
-
-/* Results: gray text directly on the same search plaque as the bar
-   above, no different panel, no border, no shadow. Title and
-   snippet each show at most 2 lines. */
+/* Results on the same stone, no panel/border/shadow, max 2 lines. */
 .sidebar .search .results-panel {
   background: transparent !important;
   color: var(--text) !important;
@@ -447,8 +596,7 @@ a:hover { text-decoration: none !important; }
   overflow: hidden !important;
 }
 .sidebar .search .matching-post p:empty { display: none !important; }
-
-/* The found word, in the title and in the snippet: amber with red glow. */
+/* Found word: amber with red glow, same size as surrounding text. */
 .sidebar .search em.search-keyword {
   background: transparent !important;
   color: var(--amber) !important;
