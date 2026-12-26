@@ -37,12 +37,25 @@
   var css = ".sidebar-nav > ul > li ul {\n  display: none;\n}\n\n.app-sub-sidebar {\n  display: none;\n}\n\n.app-sub-sidebar.open {\n  display: block;\n}\n\n.sidebar-nav .open > ul:not(.app-sub-sidebar),\n.sidebar-nav .active:not(.collapse) > ul {\n  display: block;\n}\n\n/* 抖动 */\n.sidebar-nav li.open:not(.collapse) > ul {\n  display: block;\n}\n\n.active + ul.app-sub-sidebar {\n  display: block;\n}\n";
   styleInject(css);
 
+  // Folders the reader opened, keyed by their link href. Docsify rebuilds
+  // the sidebar markup on every navigation, so the open state lives here
+  // and is restored after each render. Opening one folder never closes
+  // another; only clicking that same folder closes it.
+  var openFolders = {};
+
+  // The folder a click just toggled, with the state the click chose. The
+  // navigation that same click triggers must not undo the choice (closing
+  // a folder also navigates to its page, which would reopen it).
+  var lastToggle = null;
+
   function sidebarCollapsePlugin(hook, vm) {
     hook.doneEach(function (html, next) {
       var activeNode = getActiveNode();
-      openActiveToRoot(activeNode);
       addFolderFileClass();
       addLevelClass();
+      openActiveToRoot(activeNode);
+      restoreOpenFolders();
+      lastToggle = null;
       syncScrollTop(activeNode);
       next(html);
     });
@@ -58,9 +71,11 @@
   var lastTop; // 侧边栏滚动状态
 
   function syncScrollTop(activeNode) {
-    if (activeNode && lastTop != undefined) {
+    var sidebar = document.querySelector('.sidebar');
+
+    if (activeNode && lastTop != undefined && sidebar && sidebar.scrollBy) {
       var curTop = activeNode.getBoundingClientRect().top;
-      document.querySelector('.sidebar').scrollBy(0, curTop - lastTop);
+      sidebar.scrollBy(0, curTop - lastTop);
     }
   }
 
@@ -87,25 +102,48 @@
 
   function handleMenuClick(e) {
     lastTop = e.target.getBoundingClientRect().top;
-    var newActiveNode = findTagParent(e.target, 'LI', 2);
-    if (!newActiveNode) return;
+    var clickedNode = findTagParent(e.target, 'LI', 2);
+    if (!clickedNode) return;
 
-    if (newActiveNode.classList.contains('open')) {
-      newActiveNode.classList.remove('open'); // docsify 默认行为会操作 collapse，我们异步之后修补
-
-      setTimeout(function () {
-        newActiveNode.classList.add('collapse');
-      }, 0);
-    } else {
-      removeOpenToRoot(getActiveNode());
-      openActiveToRoot(newActiveNode); // docsify 默认行为会操作 collapse，我们异步之后修补
-
-      setTimeout(function () {
-        newActiveNode.classList.remove('collapse');
-      }, 0);
+    // Only folder rows toggle, and only themselves. File rows just
+    // navigate; doneEach then opens their folder and leaves every
+    // other open folder as it is.
+    if (isFolder(clickedNode)) {
+      var open = !clickedNode.classList.contains('open');
+      setFolderOpen(clickedNode, open);
+      lastToggle = { key: folderKey(clickedNode), open: open, time: Date.now() };
     }
 
-    syncScrollTop(newActiveNode);
+    syncScrollTop(clickedNode);
+  }
+
+  function isFolder(li) {
+    return !!li.querySelector('ul:not(.app-sub-sidebar)');
+  }
+
+  function folderKey(li) {
+    var link = li.firstElementChild;
+    return link && link.tagName === 'A' ? link.getAttribute('href') : li.textContent;
+  }
+
+  function setFolderOpen(li, open) {
+    if (open) {
+      openFolders[folderKey(li)] = true;
+      li.classList.add('open');
+      li.classList.remove('collapse');
+    } else {
+      delete openFolders[folderKey(li)];
+      li.classList.remove('open');
+      // collapse keeps an active folder hidden: the injected CSS shows
+      // .active > ul unless the folder also carries collapse.
+      li.classList.add('collapse');
+    }
+  }
+
+  function restoreOpenFolders() {
+    document.querySelectorAll('.sidebar-nav li.folder').forEach(function (li) {
+      setFolderOpen(li, !!openFolders[folderKey(li)]);
+    });
   }
 
   function getActiveNode() {
@@ -124,30 +162,24 @@
   }
 
   function openActiveToRoot(node) {
-    if (node) {
-      node.classList.add('open', 'active');
+    if (!node) return;
 
-      while (node && node.className !== 'sidebar-nav' && node.parentNode) {
-        if (node.parentNode.tagName === 'LI' || node.parentNode.className === 'app-sub-sidebar') {
-          node.parentNode.classList.add('open');
-        }
+    node.classList.add('active');
 
-        node = node.parentNode;
+    // Open every folder on the active chain so the current page is
+    // visible in the menu, remembering each one. Nothing is closed.
+    // The one exception is a folder the reader just clicked shut:
+    // that click also navigated here, and it must stay shut.
+    var justClosed = lastToggle && !lastToggle.open && Date.now() - lastToggle.time < 3000
+      ? lastToggle.key
+      : null;
+
+    while (node && node.className !== 'sidebar-nav') {
+      if (node.tagName === 'LI' && isFolder(node) && folderKey(node) !== justClosed) {
+        setFolderOpen(node, true);
       }
-    }
-  }
 
-  function removeOpenToRoot(node) {
-    if (node) {
-      node.classList.remove('open', 'active');
-
-      while (node && node.className !== 'sidebar-nav' && node.parentNode) {
-        if (node.parentNode.tagName === 'LI' || node.parentNode.className === 'app-sub-sidebar') {
-          node.parentNode.classList.remove('open');
-        }
-
-        node = node.parentNode;
-      }
+      node = node.parentNode;
     }
   }
 
@@ -177,14 +209,16 @@
     });
   }
 
+  var displayLevelSeeded = false;
+
   function addLevelClass() {
     function find(root, level) {
       root && root.childNodes && root.childNodes.forEach(function (child) {
         if (child.classList && child.classList.contains('folder')) {
           child.classList.add("level-".concat(level));
 
-          if (window.$docsify && window.$docsify.sidebarDisplayLevel && typeof window.$docsify.sidebarDisplayLevel === 'number' && level <= window.$docsify.sidebarDisplayLevel) {
-            child.classList.add('open');
+          if (!displayLevelSeeded && window.$docsify && window.$docsify.sidebarDisplayLevel && typeof window.$docsify.sidebarDisplayLevel === 'number' && level <= window.$docsify.sidebarDisplayLevel) {
+            setFolderOpen(child, true);
           }
 
           if (child && child.childNodes.length > 1) {
@@ -195,6 +229,7 @@
     }
 
     find(document.querySelector('.sidebar-nav > ul'), 1);
+    displayLevelSeeded = true;
   }
 
   init();
