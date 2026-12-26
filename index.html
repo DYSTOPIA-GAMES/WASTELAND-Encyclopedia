@@ -27,7 +27,9 @@
             auto2top: true,
             executeScript: true,
             subMaxLevel: 2,
-            sidebarDisplayLevel: 1,
+            // 0 = categories collapsed at opening (the collapse plugin
+            // opens every folder at or above this level; 1 opened them all).
+            sidebarDisplayLevel: 0,
             alias: {
                 '/.*/_sidebar.md': '/_sidebar.md'
             },
