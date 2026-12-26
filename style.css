@@ -41,6 +41,8 @@
     inset 0 -1px 0 rgba(0, 0, 0, .60),
     0 3px 8px rgba(0, 0, 0, .38);
   --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
+
+  /* Docsify Themable variables: set the theme itself, do not fight it. */
   --theme-color: var(--amber);
   --mono-tint1: var(--gray);
   --base-background-color: var(--bg);
@@ -52,6 +54,7 @@
   --link-color: var(--amber);
   --code-theme-background: var(--line);
   --code-theme-text: var(--amber);
+
   --sidebar-background: var(--panel);
   --sidebar-border-color: var(--board-edge);
   --sidebar-padding: 0 18px;
@@ -62,10 +65,13 @@
   --sidebar-nav-link-color--hover: var(--amber);
   --sidebar-nav-link-color--active: var(--amber);
   --sidebar-nav-link-border-color--active: var(--text);
+  /* Original v / > symbols: always the text gray #C8C8C8, never amber,
+     in every state (the theme paints them amber when active/collapsed). */
   --sidebar-nav-pagelink-background: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
   --sidebar-nav-pagelink-background--loaded: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
   --sidebar-nav-pagelink-background--active: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
   --sidebar-nav-pagelink-background--collapse: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
+
   --sidebar-toggle-background: var(--panel-face);
   --sidebar-toggle-icon-color: var(--text);
   --sidebar-toggle-border-color: var(--line);
@@ -76,6 +82,7 @@
   --sidebar-toggle-icon-width: 20px;
   --sidebar-toggle-icon-height: 14px;
   --sidebar-toggle-icon-stroke-width: 4px;
+
   --search-background: transparent;
   --search-margin: 16px;
   --search-padding: 0;
@@ -114,27 +121,38 @@ body {
   color: var(--text) !important;
 }
 
-/* Soft vignette, behind the sidebar, with the orange-yellow ember
-   lueur rising from the bottom of the screen. */
+/* Soft vignette, behind the sidebar. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 30;
-  background:
-    radial-gradient(ellipse 100% 60% at 50% 115%, rgba(255, 140, 0, .32), rgba(255, 175, 0, .17) 45%, transparent 75%),
-    radial-gradient(ellipse 140% 70% at 50% 120%, rgba(255, 80, 0, .20), transparent 72%),
-    radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
+  background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
 }
 
+/* Left board: layered gray/black face, no yellow wash, a lit left edge,
+   a darkened right edge rolling into the content, and a deep cast shadow.
+   It sits above the vignette so nothing darkens it. */
 .sidebar {
   background: var(--board-face) !important;
   border-right: 1px solid var(--board-edge) !important;
   box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
+  /* Scrollbar stays anchored on the RIGHT edge of the board where it
+     always was, wider toward the left (14px). */
   overflow-y: scroll !important;
 }
+/* The Docsify Themable theme itself forces the thin bar:
+     body:not([data-platform^=Mac]) * { scrollbar-width: thin;
+       scrollbar-color: ... }
+     body:not([data-platform^=Mac]) .sidebar::-webkit-scrollbar
+       { width: 5px }
+   The standard properties on * make Chrome ignore the WebKit rules,
+   and the theme width rule outranks a plain .sidebar rule. These
+   overrides match the theme selector exactly (this file loads after
+   the theme, so equal specificity wins) and reset the standard
+   properties to auto so Chrome uses the 14px WebKit bar. */
 body:not([data-platform^="Mac"]) .sidebar {
   scrollbar-width: auto;
   scrollbar-color: auto;
@@ -145,15 +163,21 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-track {
   border-left: 1px solid var(--board-edge);
   box-shadow: inset 2px 0 5px rgba(0, 0, 0, .85);
 }
+/* Square dark somber thumb: dark gray gradient, one subtle top
+   highlight, corners only slightly rounded (3px). No amber, no glow. */
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #3D3D3D, #2A2A2A 55%, #1C1C1C);
   border: 2px solid #0A0A0A;
   border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(200, 200, 200, .18), inset 0 -1px 0 rgba(0, 0, 0, .70);
+  box-shadow:
+    inset 0 1px 0 rgba(200, 200, 200, .18),
+    inset 0 -1px 0 rgba(0, 0, 0, .70);
 }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #4A4A4A, #333333 55%, #222222);
-  box-shadow: inset 0 1px 0 rgba(200, 200, 200, .28), inset 0 -1px 0 rgba(0, 0, 0, .70);
+  box-shadow:
+    inset 0 1px 0 rgba(200, 200, 200, .28),
+    inset 0 -1px 0 rgba(0, 0, 0, .70);
 }
 @supports not selector(::-webkit-scrollbar) {
   body:not([data-platform^="Mac"]) .sidebar {
@@ -162,6 +186,8 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   }
 }
 
+/* Titles are always centered: sidebar app name and article headings.
+   The app name sits on a raised plaque at the top of the board. */
 .sidebar .app-name {
   margin: 22px 0 18px !important;
   padding: 20px 12px 18px !important;
@@ -177,8 +203,23 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   text-align: center !important;
   text-indent: 2px !important;
 }
-.markdown-section h1, .markdown-section h2, .markdown-section h3 { text-align: center !important; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3 {
+  text-align: center !important;
+}
 
+/* All three left panels share one look: the categories panel is the
+   same raised plaque as the app-name title plaque and the search
+   panel above it -- same plate face, same board edge, same 10px
+   radius, same plate shadow. Each item is a subtle plate inside it.
+   Hover/active change only the text to amber glow: no selector
+   background, no yellow line. The item plate background stays
+   FULL WIDTH on the li -- never shrunk -- while the link itself
+   is transparent and fit-content, so hover/click only trigger
+   really on the text, never on the wide empty zone beside it.
+   Item panels are half their former height: tight line-height
+   and padding, text left and vertically centered in the panel.
+   Subcategories get NO second panel of their own -- the parent
+   category panel simply grows taller to contain them. */
 .sidebar-nav {
   padding: 8px !important;
   background: var(--plate-face) !important;
@@ -219,6 +260,8 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   background: transparent !important;
   box-shadow: none !important;
 }
+/* Children live inside the parent category panel, which grows to
+   contain them: no nested plate, border or shadow of their own. */
 .sidebar-nav ul ul li {
   margin: 0 !important;
   background: transparent !important;
@@ -227,6 +270,10 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+
+/* Category chevron follows the real state: > when collapsed, v when open.
+   The theme alone paints v on every category link (its --loaded state),
+   even while the children are hidden. Color stays the text gray. */
 .sidebar-nav li.folder:not(.open) > a {
   background: var(--sidebar-nav-pagelink-background--collapse) !important;
   background-color: transparent !important;
@@ -236,6 +283,7 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   background-color: transparent !important;
 }
 
+/* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
 .markdown-section h1, .markdown-section h2, .markdown-section h3,
 .markdown-section a, .app-name-link,
 .sidebar-nav a:hover, .sidebar-nav li.active > a {
@@ -249,8 +297,10 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   border: none !important;
   box-shadow: none !important;
   color: var(--text) !important;
+  /* Body text stays left aligned; only titles above are centered. */
   text-align: left !important;
 }
+
 .markdown-section::before {
   content: "";
   display: block;
@@ -259,6 +309,7 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   margin-bottom: 20px;
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .85));
 }
+
 .markdown-section h1 {
   letter-spacing: 2px !important;
   text-indent: 2px !important;
@@ -266,6 +317,8 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
   border-image: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent) 1 !important;
   padding-bottom: 12px !important;
 }
+
+/* Code and quotes: recessed panels with a lit top edge, same depth language. */
 .markdown-section pre, .markdown-section blockquote {
   background: linear-gradient(180deg, #141414, #0C0C0C) !important;
   border: 1px solid var(--line) !important;
@@ -275,14 +328,25 @@ body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
 
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
+
+/* Docsify loading progress bar (.progress, created by docsify.js):
+   hidden completely, no yellow line at the top on refresh. */
 .progress { display: none !important; }
 
+/* Hamburger: above the vignette (theme z-index 11 sat under its 30, which
+   darkened the bars), thick gray bars at rest, amber at the same --glow
+   intensity on hover only. */
 .sidebar-toggle { z-index: 50 !important; }
 .sidebar-toggle .sidebar-toggle-button { box-shadow: var(--raised) !important; }
 .sidebar-toggle span { border-radius: 2px !important; }
 .sidebar-toggle:hover .sidebar-toggle-button { color: var(--amber) !important; }
 .sidebar-toggle:hover span { box-shadow: var(--glow) !important; }
 
+/* Search: the background panel behind the bar is the same raised
+   plaque as the app-name title plaque: same plate face, same board
+   edge, same 10px radius, same plate shadow. The typing field is
+   recessed inside that plaque, with the one gray border and gray
+   text kept. Results open inside the same plaque. */
 .sidebar .search {
   margin: 0 0 18px !important;
   padding: 8px !important;
@@ -291,6 +355,7 @@ a:hover { text-decoration: none !important; }
   border-radius: 10px !important;
   box-shadow: var(--plate-shadow) !important;
 }
+
 .sidebar .search .input-wrap {
   display: flex !important;
   align-items: center !important;
@@ -303,6 +368,7 @@ a:hover { text-decoration: none !important; }
   box-shadow: var(--recessed) !important;
   overflow: hidden !important;
 }
+
 .sidebar .search input[type="search"] {
   flex: 1 !important;
   min-width: 0 !important;
@@ -317,12 +383,16 @@ a:hover { text-decoration: none !important; }
   letter-spacing: 1px !important;
   appearance: none !important;
 }
+
 .sidebar .search input[type="search"]:focus {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
 }
+
 .sidebar .search input[type="search"]::placeholder { color: var(--gray) !important; opacity: 1 !important; }
+
+/* Big X in the WASTELAND font, no circle (the theme SVG is hidden). */
 .sidebar .search .clear-button svg { display: none !important; }
 .sidebar .search .clear-button::after { content: 'X' !important; }
 .sidebar .search .clear-button {
@@ -341,6 +411,10 @@ a:hover { text-decoration: none !important; }
   color: var(--amber) !important;
   text-shadow: var(--glow) !important;
 }
+
+/* Results: gray text directly on the same search plaque as the bar
+   above, no different panel, no border, no shadow. Title and
+   snippet each show at most 2 lines. */
 .sidebar .search .results-panel {
   background: transparent !important;
   color: var(--text) !important;
@@ -373,6 +447,8 @@ a:hover { text-decoration: none !important; }
   overflow: hidden !important;
 }
 .sidebar .search .matching-post p:empty { display: none !important; }
+
+/* The found word, in the title and in the snippet: amber with red glow. */
 .sidebar .search em.search-keyword {
   background: transparent !important;
   color: var(--amber) !important;
