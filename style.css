@@ -18,7 +18,7 @@
   /* Left board: one depth language for the whole sidebar panel. */
   --board-edge: #2B2B2B;
   --board-face:
-    radial-gradient(ellipse 145% 36% at 50% -4%, rgba(255, 175, 0, .11), transparent 68%),
+    radial-gradient(ellipse 145% 36% at 50% -4%, rgba(200, 200, 200, .06), transparent 68%),
     linear-gradient(90deg, rgba(200, 200, 200, .07), transparent 16%, transparent 80%, rgba(0, 0, 0, .62)),
     linear-gradient(180deg, #212121, #151515 34%, #0E0E0E 68%, #070707);
   --board-shadow:
@@ -28,7 +28,7 @@
     inset -20px 0 34px rgba(0, 0, 0, .58),
     26px 0 52px rgba(0, 0, 0, .80);
   --plate-face:
-    radial-gradient(ellipse 120% 130% at 50% 0%, rgba(255, 175, 0, .10), transparent 70%),
+    radial-gradient(ellipse 120% 130% at 50% 0%, rgba(200, 200, 200, .055), transparent 70%),
     linear-gradient(180deg, #232323, #161616 55%, #0D0D0D);
   --plate-shadow:
     inset 0 1px 0 rgba(200, 200, 200, .14),
@@ -126,7 +126,7 @@ body::before {
   background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
 }
 
-/* Left board: layered face with a warm wash at the top, a lit left edge,
+/* Left board: layered gray/black face, no yellow wash, a lit left edge,
    a darkened right edge rolling into the content, and a deep cast shadow.
    It sits above the vignette so nothing darkens it. */
 .sidebar {
@@ -281,7 +281,7 @@ a:hover { text-decoration: none !important; }
   align-items: center !important;
   margin: 0 !important;
   background:
-    radial-gradient(ellipse 120% 160% at 50% 0%, rgba(255, 175, 0, .05), transparent 70%),
+    radial-gradient(ellipse 120% 160% at 50% 0%, rgba(200, 200, 200, .04), transparent 70%),
     linear-gradient(180deg, #070707, #101010 55%, #181818) !important;
   border: 1px solid var(--text) !important;
   border-radius: 8px !important;
