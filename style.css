@@ -139,13 +139,26 @@ body::before {
   border-right: 1px solid var(--board-edge) !important;
   box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
-  scrollbar-color: #333333 #0A0A0A;
+  /* Scrollbar on the LEFT edge of the board, wide and clearly visible:
+     rtl moves the native scrollbar to the left, children stay ltr. */
+  direction: rtl !important;
+  overflow-y: scroll !important;
+  scrollbar-width: auto;
+  scrollbar-color: #555555 #0A0A0A;
 }
-.sidebar::-webkit-scrollbar { width: 6px; }
-.sidebar::-webkit-scrollbar-track { background: #0A0A0A; }
+.sidebar > * { direction: ltr !important; }
+.sidebar::-webkit-scrollbar { width: 12px; }
+.sidebar::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #161616, #0A0A0A);
+  border-right: 1px solid var(--board-edge);
+}
 .sidebar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3A3A3A, #222222);
-  border-radius: 3px;
+  background: linear-gradient(180deg, #6A6A6A, #3A3A3A 55%, #262626);
+  border: 2px solid #0A0A0A;
+  border-radius: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8A8A8A, #4A4A4A 55%, #333333);
 }
 
 /* Titles are always centered: sidebar app name and article headings.
