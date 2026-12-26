@@ -140,7 +140,7 @@ body::before {
   box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
   /* Scrollbar stays anchored on the RIGHT edge of the board where it
-     always was, much wider toward the left (24px). */
+     always was, wider toward the left (14px). */
   overflow-y: scroll !important;
 }
 /* The Docsify Themable theme itself forces the thin bar:
@@ -152,28 +152,51 @@ body::before {
    and the theme width rule outranks a plain .sidebar rule. These
    overrides match the theme selector exactly (this file loads after
    the theme, so equal specificity wins) and reset the standard
-   properties to auto so Chrome uses the 24px WebKit bar. */
+   properties to auto so Chrome uses the 14px WebKit bar. */
 body:not([data-platform^="Mac"]) .sidebar {
   scrollbar-width: auto;
   scrollbar-color: auto;
 }
-body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar { width: 24px; }
+body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar { width: 14px; }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-track {
-  background: linear-gradient(180deg, #161616, #0A0A0A);
+  background:
+    linear-gradient(90deg, rgba(255, 175, 0, .10), transparent 45%, rgba(0, 0, 0, .65)),
+    linear-gradient(180deg, #1A1A1A, #0A0A0A);
   border-left: 1px solid var(--board-edge);
+  box-shadow: inset 2px 0 5px rgba(0, 0, 0, .85);
 }
+/* Fancy shine-bright thumb: polished amber bar, a bright specular
+   streak down its left-center, deep burnt edges, red glow. */
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #6A6A6A, #3A3A3A 55%, #262626);
-  border: 3px solid #0A0A0A;
-  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 18%, transparent 82%, rgba(0, 0, 0, .35)),
+    linear-gradient(90deg, #7A3D00 0%, #C46A00 18%, var(--amber) 38%, #FFE9B0 50%, var(--amber) 62%, #D97E00 82%, #6E3500 100%);
+  border: 2px solid #0A0A0A;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .65),
+    inset 0 -1px 0 rgba(0, 0, 0, .55),
+    inset 1px 0 0 rgba(255, 233, 176, .55),
+    0 0 8px rgba(255, 0, 0, .85),
+    0 0 18px rgba(255, 0, 0, .55),
+    0 0 34px rgba(255, 0, 0, .35);
 }
 body:not([data-platform^="Mac"]) .sidebar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #8A8A8A, #4A4A4A 55%, #333333);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .55), transparent 22%, transparent 78%, rgba(0, 0, 0, .25)),
+    linear-gradient(90deg, #9A5200 0%, #E88900 18%, #FFBE2E 38%, #FFF6D8 50%, #FFBE2E 62%, #F59A00 82%, #8A4500 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(0, 0, 0, .45),
+    inset 1px 0 0 rgba(255, 246, 216, .75),
+    0 0 10px red,
+    0 0 24px rgba(255, 0, 0, .85),
+    0 0 44px rgba(255, 0, 0, .55);
 }
 @supports not selector(::-webkit-scrollbar) {
   body:not([data-platform^="Mac"]) .sidebar {
     scrollbar-width: auto;
-    scrollbar-color: #555555 #0A0A0A;
+    scrollbar-color: var(--amber) #0A0A0A;
   }
 }
 
