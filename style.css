@@ -174,9 +174,10 @@ body::before {
    panel above it -- same plate face, same board edge, same 10px
    radius, same plate shadow. Each item is a subtle plate inside it.
    Hover/active change only the text to amber glow: no selector
-   background, no yellow line. Each link plate hugs its text
-   (fit-content), so hover/click only trigger really on the text,
-   never on the wide empty zone beside it. */
+   background, no yellow line. The item plate background stays
+   FULL WIDTH on the li -- never shrunk -- while the link itself
+   is transparent and fit-content, so hover/click only trigger
+   really on the text, never on the wide empty zone beside it. */
 .sidebar-nav {
   padding: 8px !important;
   background: var(--plate-face) !important;
@@ -184,24 +185,30 @@ body::before {
   border-radius: 10px !important;
   box-shadow: var(--plate-shadow) !important;
 }
+.sidebar-nav li {
+  margin: 3px 0 !important;
+  background-color: rgba(200, 200, 200, .028) !important;
+  border: 1px solid rgba(200, 200, 200, .045) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--item-shadow) !important;
+}
 .sidebar-nav a {
   display: inline-block !important;
   width: fit-content !important;
   max-width: 100% !important;
   color: var(--text) !important;
   text-decoration: none !important;
-  margin: 3px 0 !important;
-  padding: 8px 14px 8px 24px !important;
+  margin: 0 !important;
+  padding: 8px 6px 8px 24px !important;
   letter-spacing: .5px !important;
-  background-color: rgba(200, 200, 200, .028) !important;
-  border: 1px solid rgba(200, 200, 200, .045) !important;
-  border-radius: 6px !important;
-  box-shadow: var(--item-shadow) !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .90) !important;
 }
 .sidebar-nav ul ul {
   margin-left: 16px !important;
-  padding-left: 6px !important;
+  padding: 0 8px 8px 6px !important;
   border-left: 1px solid rgba(200, 200, 200, .09) !important;
 }
 
@@ -210,11 +217,11 @@ body::before {
    even while the children are hidden. Color stays the text gray. */
 .sidebar-nav li.folder:not(.open) > a {
   background: var(--sidebar-nav-pagelink-background--collapse) !important;
-  background-color: rgba(200, 200, 200, .028) !important;
+  background-color: transparent !important;
 }
 .sidebar-nav li.folder.open > a {
   background: var(--sidebar-nav-pagelink-background--active) !important;
-  background-color: rgba(200, 200, 200, .028) !important;
+  background-color: transparent !important;
 }
 
 /* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
