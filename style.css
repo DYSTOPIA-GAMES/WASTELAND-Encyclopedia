@@ -139,21 +139,21 @@ body::before {
   border-right: 1px solid var(--board-edge) !important;
   box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
-  /* Scrollbar stays on the RIGHT edge of the board where it always
-     was, widened toward the left (14px) so it is clearly visible. */
+  /* Scrollbar stays anchored on the RIGHT edge of the board where it
+     always was, much wider toward the left (24px). */
   overflow-y: scroll !important;
   scrollbar-width: auto;
   scrollbar-color: #555555 #0A0A0A;
 }
-.sidebar::-webkit-scrollbar { width: 14px; }
+.sidebar::-webkit-scrollbar { width: 24px; }
 .sidebar::-webkit-scrollbar-track {
   background: linear-gradient(180deg, #161616, #0A0A0A);
   border-left: 1px solid var(--board-edge);
 }
 .sidebar::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #6A6A6A, #3A3A3A 55%, #262626);
-  border: 2px solid #0A0A0A;
-  border-radius: 6px;
+  border: 3px solid #0A0A0A;
+  border-radius: 10px;
 }
 .sidebar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #8A8A8A, #4A4A4A 55%, #333333);
