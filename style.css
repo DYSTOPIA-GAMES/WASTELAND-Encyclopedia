@@ -107,7 +107,17 @@ body::before {
   z-index: 40 !important;
 }
 
-.app-name-link { letter-spacing: 2px !important; }
+/* Titles are always centered: sidebar app name and article headings. */
+.app-name { text-align: center !important; }
+.app-name-link {
+  display: block !important;
+  letter-spacing: 2px !important;
+  text-align: center !important;
+  text-indent: 2px !important;
+}
+.markdown-section h1, .markdown-section h2, .markdown-section h3 {
+  text-align: center !important;
+}
 
 .sidebar-nav a {
   color: var(--text) !important;
@@ -140,6 +150,8 @@ body::before {
   border: none !important;
   box-shadow: none !important;
   color: var(--text) !important;
+  /* Body text stays left aligned; only titles above are centered. */
+  text-align: left !important;
 }
 
 .markdown-section::before {
@@ -153,6 +165,7 @@ body::before {
 
 .markdown-section h1 {
   letter-spacing: 2px !important;
+  text-indent: 2px !important;
   border-bottom: 1px solid transparent !important;
   border-image: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent) 1 !important;
   padding-bottom: 12px !important;
