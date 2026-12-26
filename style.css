@@ -15,6 +15,32 @@
   --panel-face: linear-gradient(180deg, var(--panel-hi), var(--panel) 45%, var(--panel-lo));
   --raised: inset 0 1px 0 rgba(200, 200, 200, .08), 0 10px 28px rgba(0, 0, 0, .65);
   --recessed: inset 0 2px 8px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(200, 200, 200, .06), 0 1px 0 rgba(200, 200, 200, .05);
+  /* Left board: one depth language for the whole sidebar panel. */
+  --board-edge: #2B2B2B;
+  --board-face:
+    radial-gradient(ellipse 145% 36% at 50% -4%, rgba(255, 175, 0, .11), transparent 68%),
+    linear-gradient(90deg, rgba(200, 200, 200, .07), transparent 16%, transparent 80%, rgba(0, 0, 0, .62)),
+    linear-gradient(180deg, #212121, #151515 34%, #0E0E0E 68%, #070707);
+  --board-shadow:
+    inset 1px 0 0 rgba(200, 200, 200, .10),
+    inset -1px 0 0 rgba(200, 200, 200, .14),
+    inset 0 1px 0 rgba(200, 200, 200, .08),
+    inset -20px 0 34px rgba(0, 0, 0, .58),
+    26px 0 52px rgba(0, 0, 0, .80);
+  --plate-face:
+    radial-gradient(ellipse 120% 130% at 50% 0%, rgba(255, 175, 0, .10), transparent 70%),
+    linear-gradient(180deg, #232323, #161616 55%, #0D0D0D);
+  --plate-shadow:
+    inset 0 1px 0 rgba(200, 200, 200, .14),
+    inset 0 -1px 0 rgba(0, 0, 0, .85),
+    inset 1px 0 0 rgba(200, 200, 200, .05),
+    inset -1px 0 0 rgba(0, 0, 0, .55),
+    0 14px 30px rgba(0, 0, 0, .72);
+  --well-face: linear-gradient(180deg, rgba(0, 0, 0, .46), rgba(0, 0, 0, .22) 45%, rgba(200, 200, 200, .025));
+  --item-shadow:
+    inset 0 1px 0 rgba(200, 200, 200, .055),
+    inset 0 -1px 0 rgba(0, 0, 0, .60),
+    0 3px 8px rgba(0, 0, 0, .38);
   --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
 
   /* Docsify Themable variables: set the theme itself, do not fight it. */
@@ -31,7 +57,10 @@
   --code-theme-text: var(--amber);
 
   --sidebar-background: var(--panel);
-  --sidebar-border-color: var(--line);
+  --sidebar-border-color: var(--board-edge);
+  --sidebar-padding: 0 18px;
+  --sidebar-name-margin: 0;
+  --sidebar-nav-margin: 0 0 26px;
   --sidebar-name-color: var(--amber);
   --sidebar-nav-link-color: var(--text);
   --sidebar-nav-link-color--hover: var(--amber);
@@ -98,17 +127,34 @@ body::before {
   background: radial-gradient(ellipse 110% 110% at 62% center, transparent 45%, rgba(0, 0, 0, .35) 75%, rgba(0, 0, 0, .70) 100%);
 }
 
+/* Left board: layered face with a warm wash at the top, a lit left edge,
+   a darkened right edge rolling into the content, and a deep cast shadow.
+   It sits above the vignette so nothing darkens it. */
 .sidebar {
-  background:
-    radial-gradient(ellipse 130% 40% at 50% 0%, rgba(255, 175, 0, .05), transparent 70%),
-    var(--panel-face) !important;
-  border-right: 1px solid var(--line) !important;
-  box-shadow: inset -1px 0 0 rgba(200, 200, 200, .05), 18px 0 42px rgba(0, 0, 0, .70) !important;
+  background: var(--board-face) !important;
+  border-right: 1px solid var(--board-edge) !important;
+  box-shadow: var(--board-shadow) !important;
   z-index: 40 !important;
+  scrollbar-color: #333333 #0A0A0A;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: #0A0A0A; }
+.sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3A3A3A, #222222);
+  border-radius: 3px;
 }
 
-/* Titles are always centered: sidebar app name and article headings. */
-.app-name { text-align: center !important; }
+/* Titles are always centered: sidebar app name and article headings.
+   The app name sits on a raised plaque at the top of the board. */
+.sidebar .app-name {
+  margin: 22px 0 18px !important;
+  padding: 20px 12px 18px !important;
+  background: var(--plate-face) !important;
+  border: 1px solid var(--board-edge) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--plate-shadow) !important;
+  text-align: center !important;
+}
 .app-name-link {
   display: block !important;
   letter-spacing: 2px !important;
@@ -119,11 +165,32 @@ body::before {
   text-align: center !important;
 }
 
+/* Menu sits in a recessed well cut into the board; each item is a subtle
+   plate inside it. Hover/active change only the text to amber glow:
+   no selector background, no yellow line. */
+.sidebar-nav {
+  padding: 10px 8px !important;
+  background: var(--well-face) !important;
+  border: 1px solid rgba(200, 200, 200, .07) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--recessed) !important;
+}
 .sidebar-nav a {
   color: var(--text) !important;
   text-decoration: none !important;
-  padding: 5px 10px 5px 18px !important;
+  margin: 3px 0 !important;
+  padding: 8px 10px 8px 24px !important;
   letter-spacing: .5px !important;
+  background-color: rgba(200, 200, 200, .028) !important;
+  border: 1px solid rgba(200, 200, 200, .045) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--item-shadow) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .90) !important;
+}
+.sidebar-nav ul ul {
+  margin-left: 16px !important;
+  padding-left: 6px !important;
+  border-left: 1px solid rgba(200, 200, 200, .09) !important;
 }
 
 /* Category chevron follows the real state: > when collapsed, v when open.
@@ -131,9 +198,11 @@ body::before {
    even while the children are hidden. Color stays the text gray. */
 .sidebar-nav li.folder:not(.open) > a {
   background: var(--sidebar-nav-pagelink-background--collapse) !important;
+  background-color: rgba(200, 200, 200, .028) !important;
 }
 .sidebar-nav li.folder.open > a {
   background: var(--sidebar-nav-pagelink-background--active) !important;
+  background-color: rgba(200, 200, 200, .028) !important;
 }
 
 /* Amber with red glow: headings, links, hovered/active menu item. No selector background. */
@@ -193,7 +262,7 @@ a:hover { text-decoration: none !important; }
 
 /* Search: one gray border around the whole bar, nothing else. */
 .sidebar .search {
-  margin: 16px !important;
+  margin: 0 0 18px !important;
   padding: 0 !important;
   border: none !important;
   background: transparent !important;
@@ -203,10 +272,10 @@ a:hover { text-decoration: none !important; }
   display: flex !important;
   align-items: center !important;
   margin: 0 !important;
-  background: linear-gradient(180deg, #0C0C0C, #141414) !important;
+  background: linear-gradient(180deg, #070707, #111111 55%, #171717) !important;
   border: 1px solid var(--text) !important;
-  border-radius: 6px !important;
-  box-shadow: var(--recessed) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--recessed), 0 10px 24px rgba(0, 0, 0, .60) !important;
   overflow: hidden !important;
 }
 
