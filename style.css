@@ -107,7 +107,12 @@
 
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 
-body { background: var(--bg) !important; color: var(--text) !important; }
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 .content {
   background:
     radial-gradient(ellipse 75% 55% at 50% 18%, rgba(255, 175, 0, .07), transparent 65%),
@@ -169,7 +174,9 @@ body::before {
    panel above it -- same plate face, same board edge, same 10px
    radius, same plate shadow. Each item is a subtle plate inside it.
    Hover/active change only the text to amber glow: no selector
-   background, no yellow line. */
+   background, no yellow line. Each link plate hugs its text
+   (fit-content), so hover/click only trigger really on the text,
+   never on the wide empty zone beside it. */
 .sidebar-nav {
   padding: 8px !important;
   background: var(--plate-face) !important;
@@ -178,10 +185,13 @@ body::before {
   box-shadow: var(--plate-shadow) !important;
 }
 .sidebar-nav a {
+  display: inline-block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
   color: var(--text) !important;
   text-decoration: none !important;
   margin: 3px 0 !important;
-  padding: 8px 10px 8px 24px !important;
+  padding: 8px 14px 8px 24px !important;
   letter-spacing: .5px !important;
   background-color: rgba(200, 200, 200, .028) !important;
   border: 1px solid rgba(200, 200, 200, .045) !important;
