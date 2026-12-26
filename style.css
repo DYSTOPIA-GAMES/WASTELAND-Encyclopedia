@@ -10,6 +10,11 @@
   --text: #C8C8C8;
   --gray: #808080;
   --line: #1F1F1F;
+  --panel-hi: #1C1C1C;
+  --panel-lo: #0C0C0C;
+  --panel-face: linear-gradient(180deg, var(--panel-hi), var(--panel) 45%, var(--panel-lo));
+  --raised: inset 0 1px 0 rgba(200, 200, 200, .08), 0 10px 28px rgba(0, 0, 0, .65);
+  --recessed: inset 0 2px 8px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(200, 200, 200, .06), 0 1px 0 rgba(200, 200, 200, .05);
   --glow: 0 0 8px red, 0 0 18px rgba(255, 0, 0, .85), 0 0 34px rgba(255, 0, 0, .55), 0 0 52px rgba(255, 0, 0, .35);
 
   /* Docsify Themable variables: set the theme itself, do not fight it. */
@@ -39,9 +44,16 @@
   --sidebar-nav-pagelink-background--active: no-repeat 0px center / 5px 6px linear-gradient(225deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px), no-repeat 5px center / 5px 6px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4.25px);
   --sidebar-nav-pagelink-background--collapse: no-repeat 2px calc(50% - 2.5px) / 6px 5px linear-gradient(45deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px), no-repeat 2px calc(50% + 2.5px) / 6px 5px linear-gradient(135deg, transparent 2.75px, var(--text) 2.75px 4.25px, transparent 4px);
 
-  --sidebar-toggle-background: var(--panel);
-  --sidebar-toggle-icon-color: var(--gray);
+  --sidebar-toggle-background: var(--panel-face);
+  --sidebar-toggle-icon-color: var(--text);
   --sidebar-toggle-border-color: var(--line);
+  --sidebar-toggle-border-width: 1px;
+  --sidebar-toggle-border-radius: 6px;
+  --sidebar-toggle-width: 48px;
+  --sidebar-toggle-height: 40px;
+  --sidebar-toggle-icon-width: 20px;
+  --sidebar-toggle-icon-height: 14px;
+  --sidebar-toggle-icon-stroke-width: 4px;
 
   --search-background: transparent;
   --search-margin: 16px;
@@ -67,7 +79,14 @@
 
 * { font-family: 'WASTELAND', Georgia, serif !important; }
 
-body, .content { background: var(--bg) !important; color: var(--text) !important; }
+body { background: var(--bg) !important; color: var(--text) !important; }
+.content {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 18%, rgba(255, 175, 0, .07), transparent 65%),
+    radial-gradient(ellipse 120% 90% at 50% 0%, #161616, transparent 70%),
+    linear-gradient(180deg, #101010, var(--bg) 55%, #060606) !important;
+  color: var(--text) !important;
+}
 
 /* Soft vignette, behind the sidebar. */
 body::before {
@@ -80,8 +99,11 @@ body::before {
 }
 
 .sidebar {
-  background: linear-gradient(180deg, #161616, #0D0D0D) !important;
+  background:
+    radial-gradient(ellipse 130% 40% at 50% 0%, rgba(255, 175, 0, .05), transparent 70%),
+    var(--panel-face) !important;
   border-right: 1px solid var(--line) !important;
+  box-shadow: inset -1px 0 0 rgba(200, 200, 200, .05), 18px 0 42px rgba(0, 0, 0, .70) !important;
   z-index: 40 !important;
 }
 
@@ -126,18 +148,33 @@ body::before {
   height: 220px;
   background: url("images/WASTELAND.png") center / contain no-repeat;
   margin-bottom: 20px;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .85));
 }
 
 .markdown-section h1 {
   letter-spacing: 2px !important;
-  border-bottom: 1px solid var(--line) !important;
+  border-bottom: 1px solid transparent !important;
+  border-image: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent) 1 !important;
   padding-bottom: 12px !important;
+}
+
+/* Code and quotes: recessed panels with a lit top edge, same depth language. */
+.markdown-section pre, .markdown-section blockquote {
+  background: linear-gradient(180deg, #141414, #0C0C0C) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--recessed) !important;
 }
 
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
 
-/* Hamburger: theme geometry untouched, gray bars, amber glow on hover only. */
+/* Hamburger: above the vignette (theme z-index 11 sat under its 30, which
+   darkened the bars), thick gray bars at rest, amber at the same --glow
+   intensity on hover only. */
+.sidebar-toggle { z-index: 50 !important; }
+.sidebar-toggle .sidebar-toggle-button { box-shadow: var(--raised) !important; }
+.sidebar-toggle span { border-radius: 2px !important; }
 .sidebar-toggle:hover .sidebar-toggle-button { color: var(--amber) !important; }
 .sidebar-toggle:hover span { box-shadow: var(--glow) !important; }
 
@@ -153,9 +190,10 @@ a:hover { text-decoration: none !important; }
   display: flex !important;
   align-items: center !important;
   margin: 0 !important;
-  background: #141414 !important;
+  background: linear-gradient(180deg, #0C0C0C, #141414) !important;
   border: 1px solid var(--text) !important;
   border-radius: 6px !important;
+  box-shadow: var(--recessed) !important;
   overflow: hidden !important;
 }
 
