@@ -50,6 +50,7 @@
 
   function sidebarCollapsePlugin(hook, vm) {
     hook.doneEach(function (html, next) {
+      dedupeSidebar();
       var activeNode = getActiveNode();
       addFolderFileClass();
       addLevelClass();
@@ -197,6 +198,23 @@
 
       curNode = curNode.parentNode;
     }
+  }
+
+  // The menu must never repeat: if _sidebar.md ever lists the same
+  // top-level entry twice, keep the first and remove the copies.
+  function dedupeSidebar() {
+    var seen = {};
+    document.querySelectorAll('.sidebar-nav > ul > li').forEach(function (li) {
+      var link = li.firstElementChild;
+      var key = link && link.tagName === 'A'
+        ? link.getAttribute('href') + '|' + link.textContent.trim()
+        : li.textContent.trim();
+      if (seen[key]) {
+        li.remove();
+      } else {
+        seen[key] = true;
+      }
+    });
   }
 
   function addFolderFileClass() {
