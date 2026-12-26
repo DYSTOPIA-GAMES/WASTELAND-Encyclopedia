@@ -291,6 +291,10 @@ body::before {
 a:hover { text-decoration: none !important; }
 .docsify-pagination-container { display: none !important; }
 
+/* Docsify loading progress bar (.progress, created by docsify.js):
+   hidden completely, no yellow line at the top on refresh. */
+.progress { display: none !important; }
+
 /* Hamburger: above the vignette (theme z-index 11 sat under its 30, which
    darkened the bars), thick gray bars at rest, amber at the same --glow
    intensity on hover only. */
