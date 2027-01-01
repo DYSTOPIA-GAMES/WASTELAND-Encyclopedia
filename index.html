@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <style>
+  /* Official Dystopia ☢ Engine palette: 10 colors, no yellow.
+     Every color on this page is one of these, or a transparent shade of one. */
   :root{
-    --black:#0B0B0D; --surface:#1C1C20; --surface2:#141417; --border:#2A2A30;
+    --black:#0B0B0D; --surface:#1C1C20; --border:#2A2A30;
     --bone:#E8E3D8; --ash:#9A958A; --orange:#FF5C14; --amber:#FFB400;
     --blue:#2962FF; --red:#FF2E2E; --green:#39FF6A;
     --radius:10px;
@@ -39,6 +41,9 @@
   button,[role="button"],summary{min-height:2.25rem}
   h1,h2,h3,.display{font-family:"Oswald","Arial Narrow",sans-serif; letter-spacing:.02em; line-height:1.15}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.88em}
+  ::selection{background:var(--orange); color:var(--black)}
+  :focus-visible{outline:2px solid var(--orange); outline-offset:2px}
+  .text a:hover,.infobox a:hover{color:var(--amber)}
 
   /* ---------- Top bar ---------- */
   header.topbar{
@@ -58,10 +63,10 @@
   .search{position:relative; flex:1; max-width:520px; margin-left:auto}
   .search input{
     width:100%; min-height:38px; padding:8px 36px 8px 34px;
-    background:var(--surface2); color:var(--bone);
+    background:var(--black); color:var(--bone);
     border:1px solid var(--border); border-radius:8px; outline:none;
   }
-  .search input:focus{border-color:var(--orange)}
+  .search input:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,92,20,.18); outline:none}
   .search input::placeholder{color:var(--ash)}
   .search input::-webkit-search-cancel-button{display:none}
   .search .magnifier{position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--ash); pointer-events:none}
@@ -73,7 +78,7 @@
   .suggestions{
     position:absolute; top:calc(100% + 6px); left:0; right:0; z-index:50;
     background:var(--surface); border:1px solid var(--border); border-radius:10px;
-    overflow:hidden; display:none; box-shadow:0 14px 34px rgba(0,0,0,.55);
+    overflow:hidden; display:none; box-shadow:0 14px 34px rgba(11,11,13,.55);
   }
   .suggestions.open{display:block}
   .suggestions a{
@@ -81,7 +86,7 @@
     padding:10px 14px; color:var(--bone); border-bottom:1px solid var(--border);
   }
   .suggestions a:last-child{border-bottom:0}
-  .suggestions a:hover,.suggestions a.active{background:#232329; text-decoration:none}
+  .suggestions a:hover,.suggestions a.active{background:rgba(42,42,48,.55); text-decoration:none}
   .suggestions .cat{color:var(--ash); font-size:12.5px; white-space:nowrap}
   .suggestions .empty{padding:12px 14px; color:var(--ash)}
   #contentsButton{
@@ -97,7 +102,7 @@
   }
   aside.contents{
     position:sticky; top:70px;
-    background:rgba(20,20,23,.88); border:1px solid var(--border);
+    background:rgba(28,28,32,.88); border:1px solid var(--border);
     border-radius:var(--radius); padding:14px 14px 10px;
   }
   aside.contents h2{
@@ -109,8 +114,8 @@
     display:flex; justify-content:space-between; align-items:center; gap:8px;
     color:var(--bone); padding:6px 8px; border-radius:6px; font-size:15px; min-height:34px;
   }
-  aside.contents nav a:hover{background:#232329; text-decoration:none}
-  aside.contents nav a.active{background:rgba(255,92,20,.14); color:#FFB59A}
+  aside.contents nav a:hover{background:rgba(42,42,48,.55); text-decoration:none}
+  aside.contents nav a.active{background:rgba(255,92,20,.14); color:var(--orange)}
   aside.contents .count{
     color:var(--ash); font-size:12px; font-family:"JetBrains Mono",monospace;
     border:1px solid var(--border); border-radius:20px; padding:0 7px; line-height:1.7;
@@ -126,7 +131,7 @@
   .hero .kicker{color:var(--amber); font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 8px}
   .hero h1{font-size:clamp(34px,6vw,54px); margin:0 0 10px; font-weight:700}
   .hero h1 .rad{color:var(--orange)}
-  .hero p.desc{margin:0 0 20px; max-width:640px; color:#D8D2C6; font-size:17.5px}
+  .hero p.desc{margin:0 0 20px; max-width:640px; color:var(--bone); font-size:17.5px}
   .hero .stats{display:flex; flex-wrap:wrap; gap:8px}
   .hero .stats span{
     background:rgba(11,11,13,.72); border:1px solid var(--border); border-radius:20px;
@@ -141,11 +146,11 @@
     display:block; background:rgba(28,28,32,.92); border:1px solid var(--border);
     border-radius:var(--radius); padding:16px; color:var(--bone);
   }
-  .cat-card:hover{border-color:var(--orange); text-decoration:none}
-  .cat-card .icon{font-size:22px; line-height:1}
+  .cat-card:hover{border-color:var(--accent,var(--orange)); text-decoration:none}
+  .cat-card .icon{font-size:22px; line-height:1; color:var(--accent,var(--orange))}
   .cat-card h3{margin:9px 0 4px; font-size:19px; font-weight:600}
   .cat-card p{margin:0; color:var(--ash); font-size:14.5px}
-  .cat-card .n{margin-top:10px; color:var(--orange); font-size:13.5px; font-weight:700}
+  .cat-card .n{margin-top:10px; color:var(--accent,var(--orange)); font-size:13.5px; font-weight:700}
   .article-list{display:grid; gap:10px}
   .article-card{
     display:block; background:rgba(28,28,32,.92); border:1px solid var(--border);
@@ -156,12 +161,12 @@
   .article-card h3{margin:0; font-size:20px; font-weight:600}
   .tag{
     font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--amber); border:1px solid rgba(255,180,0,.45); border-radius:20px; padding:1px 9px;
+    color:var(--accent,var(--amber)); border:1px solid color-mix(in srgb,var(--accent,var(--amber)) 55%,transparent); border-radius:20px; padding:1px 9px;
   }
   .article-card p{margin:5px 0 0; color:var(--ash)}
   .none{
     border:1px dashed var(--border); border-radius:var(--radius);
-    padding:26px; text-align:center; color:var(--ash); background:rgba(20,20,23,.7);
+    padding:26px; text-align:center; color:var(--ash); background:rgba(28,28,32,.7);
   }
   .none b{color:var(--bone)}
 
@@ -170,11 +175,11 @@
   .breadcrumb a{color:var(--ash)}
   .breadcrumb a:hover{color:var(--orange)}
   article.article-page{
-    background:rgba(20,20,23,.92); border:1px solid var(--border);
+    background:rgba(28,28,32,.92); border:1px solid var(--border);
     border-radius:14px; padding:28px 30px 24px;
   }
   article.article-page h1{font-size:clamp(30px,5vw,42px); margin:0 0 6px; font-weight:700}
-  .lede{color:#D8D2C6; font-size:17.5px; margin:0 0 18px; max-width:760px}
+  .lede{color:var(--bone); font-size:17.5px; margin:0 0 18px; max-width:760px}
   .article-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
   .status{font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:20px; padding:2px 10px; border:1px solid}
   .status.in-progress{color:var(--amber); border-color:rgba(255,180,0,.5)}
@@ -191,18 +196,18 @@
   .text ul{margin:0 0 14px; padding-left:22px}
   .text li{margin-bottom:5px}
   .text li::marker{color:var(--orange)}
-  .text strong{color:#FFF}
+  .text strong{color:var(--bone)}
   .notice{
     border:1px solid rgba(255,180,0,.45); background:rgba(255,180,0,.07);
     border-radius:8px; padding:12px 16px; margin:0 0 16px; font-size:15px;
   }
   .notice b{color:var(--amber)}
   .notice.info{border-color:rgba(41,98,255,.55); background:rgba(41,98,255,.08)}
-  .notice.info b{color:#8FB0FF}
+  .notice.info b{color:var(--blue)}
   pre.tree{
-    background:#0E0E10; border:1px solid var(--border); border-radius:8px;
+    background:var(--black); border:1px solid var(--border); border-radius:8px;
     padding:16px 18px; overflow-x:auto; font-family:"JetBrains Mono",monospace;
-    font-size:13.5px; line-height:1.65; color:#CFC9BC; margin:0 0 16px;
+    font-size:13.5px; line-height:1.65; color:var(--bone); margin:0 0 16px;
   }
   pre.tree .d{color:var(--orange); font-weight:600}
   pre.tree .c{color:var(--ash)}
@@ -215,7 +220,7 @@
     overflow:hidden; position:sticky; top:70px;
   }
   .infobox .title{
-    background:#101013; padding:12px 16px; font-family:"Oswald",sans-serif;
+    background:var(--black); padding:12px 16px; font-family:"Oswald",sans-serif;
     font-weight:600; font-size:17px; border-bottom:2px solid var(--orange);
   }
   .infobox dl{margin:0; padding:6px 16px 12px}
@@ -258,8 +263,8 @@
   .scale-bars{margin:0 0 16px; display:grid; gap:9px}
   .scale-bar{display:grid; grid-template-columns:118px minmax(0,1fr) 92px; gap:12px; align-items:center; font-size:14.5px}
   .scale-bar .u{font-family:"JetBrains Mono",monospace; color:var(--amber); text-align:right}
-  .scale-bar .track{background:#101013; border:1px solid var(--border); border-radius:5px; height:20px; overflow:hidden}
-  .scale-bar .fill{height:100%; background:linear-gradient(90deg,#B63F0C,var(--orange))}
+  .scale-bar .track{background:var(--black); border:1px solid var(--border); border-radius:5px; height:20px; overflow:hidden}
+  .scale-bar .fill{height:100%; background:linear-gradient(90deg,var(--amber),var(--orange))}
   .scale-bar .feet{color:var(--ash)}
 
   footer{
@@ -271,7 +276,7 @@
     transform:translate(-50%,16px); z-index:60; opacity:0; pointer-events:none;
     background:var(--surface); color:var(--bone); border:1px solid var(--green);
     border-radius:9px; padding:10px 18px; font-weight:600; transition:.22s;
-    box-shadow:0 12px 30px rgba(0,0,0,.55); max-width:calc(100vw - 32px); text-align:center;
+    box-shadow:0 12px 30px rgba(11,11,13,.55); max-width:calc(100vw - 32px); text-align:center;
   }
   #toast.visible{opacity:1; transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} #toast{transition:none} }
@@ -296,7 +301,7 @@
     aside.contents.open{
       display:block; position:fixed; z-index:45; top:64px; left:12px; right:12px;
       max-height:calc(100dvh - 80px); overflow-y:auto;
-      background:#141417; box-shadow:0 18px 44px rgba(0,0,0,.65);
+      background:var(--surface); box-shadow:0 18px 44px rgba(11,11,13,.65);
     }
     .brand .name{font-size:16px}
     .hero{padding:40px 20px 22px}
@@ -355,11 +360,11 @@
    ============================================================ */
 
 var CATEGORIES = [
-  { id:"game",        name:"The Game",    icon:"☢", desc:"WASTELAND, the studio and the vision for the game." },
-  { id:"world",       name:"The World",   icon:"☣", desc:"The post-nuclear universe, its places and its mood." },
-  { id:"engine",      name:"Engine",      icon:"⚙", desc:"Dystopia ☢ Engine, the homemade engine." },
-  { id:"editor",      name:"Editor",      icon:"▦", desc:"Dystopia ☢ Editor, the level creation tool." },
-  { id:"development", name:"Development", icon:"⌘", desc:"Palette, folder hierarchy, scale and project rules." }
+  { id:"game",        name:"The Game",    icon:"☢", accent:"var(--orange)", desc:"WASTELAND, the studio and the vision for the game." },
+  { id:"world",       name:"The World",   icon:"☣", accent:"var(--amber)", desc:"The post-nuclear universe, its places and its mood." },
+  { id:"engine",      name:"Engine",      icon:"⚙", accent:"var(--blue)", desc:"Dystopia ☢ Engine, the homemade engine." },
+  { id:"editor",      name:"Editor",      icon:"▦", accent:"var(--green)", desc:"Dystopia ☢ Editor, the level creation tool." },
+  { id:"development", name:"Development", icon:"⌘", accent:"var(--red)", desc:"Palette, folder hierarchy, scale and project rules." }
 ];
 
 var ARTICLES = [
@@ -602,7 +607,7 @@ function renderContents(route){
   h += "<h2>Categories</h2><nav>";
   CATEGORIES.forEach(function(c){
     h += '<a href="#/category/' + c.id + '"' + (route.view==="category" && route.id===c.id ? ' class="active"' : "") + '>' +
-      "<span>" + c.icon + " " + escapeHtml(c.name) + '</span><span class="count">' + articlesIn(c.id).length + "</span></a>";
+      '<span><span style="color:' + c.accent + '" aria-hidden="true">' + c.icon + "</span> " + escapeHtml(c.name) + '</span><span class="count">' + articlesIn(c.id).length + "</span></a>";
   });
   h += "</nav>";
   $("#contents").innerHTML = h;
@@ -611,7 +616,7 @@ function renderContents(route){
 /* ---------- Views ---------- */
 
 function articleCard(a){
-  return '<a class="article-card" href="#/article/' + a.slug + '">' +
+  return '<a class="article-card" style="--accent:' + category(a.category).accent + '" href="#/article/' + a.slug + '">' +
     '<span class="row"><h3>' + escapeHtml(a.title) + '</h3>' +
     '<span class="tag">' + escapeHtml(category(a.category).name) + "</span></span>" +
     "<p>" + escapeHtml(a.summary) + "</p></a>";
@@ -629,7 +634,7 @@ function homeView(){
   h += '<section class="block"><h2>The Categories</h2><p class="sub">Five ways into the project.</p><div class="cat-grid">';
   CATEGORIES.forEach(function(c){
     var n = articlesIn(c.id).length;
-    h += '<a class="cat-card" href="#/category/' + c.id + '">' +
+    h += '<a class="cat-card" style="--accent:' + c.accent + '" href="#/category/' + c.id + '">' +
       '<span class="icon" aria-hidden="true">' + c.icon + "</span>" +
       "<h3>" + escapeHtml(c.name) + "</h3><p>" + escapeHtml(c.desc) + "</p>" +
       '<p class="n">' + n + (n > 1 ? " articles" : " article") + " →</p></a>";
@@ -643,8 +648,8 @@ function categoryView(id){
   if (!c) { notFoundView(); return; }
   var list = articlesIn(id);
   var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span><span>Categories</span><span>›</span><span>' + escapeHtml(c.name) + "</span></nav>" +
-    '<article class="article-page"><div class="article-head"><span class="tag">Category</span></div>' +
-    "<h1>" + c.icon + " " + escapeHtml(c.name) + "</h1>" +
+    '<article class="article-page" style="--accent:' + c.accent + '"><div class="article-head"><span class="tag">Category</span></div>' +
+    '<h1><span style="color:' + c.accent + '" aria-hidden="true">' + c.icon + "</span> " + escapeHtml(c.name) + "</h1>" +
     '<p class="lede">' + escapeHtml(c.desc) + "</p>" +
     '<div class="article-list">' +
     (list.length ? list.map(articleCard).join("") : '<div class="none"><b>No articles here yet.</b><br>Coming soon.</div>') +
@@ -661,7 +666,7 @@ function articleView(slug){
   var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span>' +
     '<a href="#/category/' + c.id + '">' + escapeHtml(c.name) + "</a><span>›</span><span>" + escapeHtml(a.title) + "</span></nav>";
 
-  h += '<article class="article-page">' +
+  h += '<article class="article-page" style="--accent:' + c.accent + '">' +
     '<div class="article-head"><span class="tag">' + escapeHtml(c.name) + "</span>" +
     '<span class="status ' + a.statusClass + '">' + escapeHtml(a.status) + "</span></div>" +
     "<h1>" + escapeHtml(a.title) + "</h1>" +
