@@ -166,9 +166,14 @@
   .none b{color:var(--bone)}
 
   /* ---------- Article ---------- */
-  .breadcrumb{font-size:14px; color:var(--ash); margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
-  .breadcrumb a{color:var(--ash)}
-  .breadcrumb a:hover{color:var(--orange)}
+  .breadcrumb{font-size:14.5px; color:var(--ash); margin-bottom:8px; display:flex; flex-wrap:wrap; gap:2px; align-items:center}
+  .breadcrumb a{
+    color:var(--ash); display:inline-flex; align-items:center; min-height:38px;
+    padding:4px 8px; border-radius:7px; font-weight:600;
+  }
+  .breadcrumb a:hover{color:var(--orange); background:rgba(255,92,20,.12); text-decoration:none}
+  .breadcrumb .sep{color:#5C584F}
+  .breadcrumb .current{color:var(--bone); padding:4px 8px; font-weight:600}
   article.article-page{
     background:rgba(20,20,23,.92); border:1px solid var(--border);
     border-radius:14px; padding:28px 30px 24px;
@@ -453,11 +458,26 @@ function homeView(){
   $("#content").innerHTML = h;
 }
 
+function categoriesView(){
+  var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">›</span><span class="current" aria-current="page">Categories</span></nav>' +
+    '<article class="article-page"><div class="article-head"><span class="tag">Categories</span></div>' +
+    "<h1>Categories</h1>" +
+    '<p class="lede">Five ways into the project.</p>' +
+    '<div class="cat-grid">';
+  CATEGORIES.forEach(function(c){
+    h += '<a class="cat-card" href="#/category/' + c.id + '">' +
+      '<span class="icon" aria-hidden="true">' + c.icon + "</span>" +
+      "<h3>" + escapeHtml(c.name) + "</h3><p>" + escapeHtml(c.desc) + "</p></a>";
+  });
+  h += "</div></article>";
+  $("#content").innerHTML = h;
+}
+
 function categoryView(id){
   var c = category(id);
   if (!c) { notFoundView(); return; }
   var list = articlesIn(id);
-  var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span><span>Categories</span><span>›</span><span>' + escapeHtml(c.name) + "</span></nav>" +
+  var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">›</span><a href="#/categories">Categories</a><span class="sep">›</span><span class="current" aria-current="page">' + escapeHtml(c.name) + "</span></nav>" +
     '<article class="article-page"><div class="article-head"><span class="tag">Category</span></div>' +
     "<h1>" + c.icon + " " + escapeHtml(c.name) + "</h1>" +
     '<p class="lede">' + escapeHtml(c.desc) + "</p>" +
@@ -473,8 +493,9 @@ function articleView(slug){
   var c = category(a.category);
   document.title = a.title + " — WASTELAND Encyclopedia";
 
-  var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span>' +
-    '<a href="#/category/' + c.id + '">' + escapeHtml(c.name) + "</a><span>›</span><span>" + escapeHtml(a.title) + "</span></nav>";
+  var h = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span class="sep">›</span>' +
+    '<a href="#/categories">Categories</a><span class="sep">›</span>' +
+    '<a href="#/category/' + c.id + '">' + escapeHtml(c.name) + '</a><span class="sep">›</span><span class="current" aria-current="page">' + escapeHtml(a.title) + "</span></nav>";
 
   h += '<article class="article-page">' +
     '<div class="article-head"><span class="tag">' + escapeHtml(c.name) + "</span>" +
@@ -532,6 +553,7 @@ function currentRoute(){
   var hash = location.hash.replace(/^#\/?/, "");
   var parts = hash.split("/").filter(Boolean);
   if (parts.length === 0) return { view:"home" };
+  if (parts[0] === "categories") return { view:"categories" };
   if (parts[0] === "article" && parts[1]) return { view:"article", id:decodeURIComponent(parts[1]) };
   if (parts[0] === "category" && parts[1]) return { view:"category", id:decodeURIComponent(parts[1]) };
   return { view:"not-found" };
@@ -540,6 +562,7 @@ function render(){
   var r = currentRoute();
   renderContents(r);
   if (r.view === "home") { document.title = "WASTELAND Encyclopedia"; homeView(); }
+  else if (r.view === "categories") { document.title = "Categories — WASTELAND Encyclopedia"; categoriesView(); }
   else if (r.view === "category") { document.title = category(r.id) ? category(r.id).name + " — WASTELAND Encyclopedia" : "WASTELAND Encyclopedia"; categoryView(r.id); }
   else if (r.view === "article") articleView(r.id);
   else notFoundView();
