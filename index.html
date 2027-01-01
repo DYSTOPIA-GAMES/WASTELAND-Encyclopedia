@@ -10,18 +10,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 <style>
-  /* Official Dystopia ☢ Engine palette: 10 colors, no yellow.
+  /* WASTELAND Encyclopedia palette: 5 colors.
+     Dark neutrals and ash gray text, with amber as the only accent color.
      Every color on this page is one of these, or a transparent shade of one. */
   :root{
     --black:#0B0B0D; --surface:#1C1C20; --border:#2A2A30;
-    --bone:#E8E3D8; --ash:#9A958A; --orange:#FF5C14; --amber:#FFB400;
-    --blue:#2962FF; --red:#FF2E2E; --green:#39FF6A;
+    --ash:#9A958A; --amber:#FFB400;
     --radius:10px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:var(--black); color:var(--bone);
+    margin:0; background:var(--black); color:var(--ash);
     font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:16.5px; line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -35,14 +35,14 @@
     content:""; position:fixed; inset:0; z-index:-1;
     background:linear-gradient(180deg,rgba(11,11,13,.72) 0%,rgba(11,11,13,.88) 340px,rgba(11,11,13,.96) 720px);
   }
-  a{color:var(--orange); text-decoration:none}
+  a{color:var(--amber); text-decoration:none}
   a:hover{text-decoration:underline; text-underline-offset:3px}
   button,input{font:inherit}
   button,[role="button"],summary{min-height:2.25rem}
   h1,h2,h3,.display{font-family:"Oswald","Arial Narrow",sans-serif; letter-spacing:.02em; line-height:1.15}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.88em}
-  ::selection{background:var(--orange); color:var(--black)}
-  :focus-visible{outline:2px solid var(--orange); outline-offset:2px}
+  ::selection{background:var(--amber); color:var(--black)}
+  :focus-visible{outline:2px solid var(--amber); outline-offset:2px}
   .text a:hover,.infobox a:hover{color:var(--amber)}
 
   /* ---------- Top bar ---------- */
@@ -55,19 +55,19 @@
     max-width:1240px; margin:0 auto; padding:8px 16px;
     display:flex; align-items:center; gap:12px;
   }
-  .brand{display:flex; align-items:center; gap:9px; color:var(--bone); white-space:nowrap; min-height:36px}
+  .brand{display:flex; align-items:center; gap:9px; color:var(--ash); white-space:nowrap; min-height:36px}
   .brand:hover{text-decoration:none}
-  .brand .sym{color:var(--orange); font-size:24px; line-height:1}
+  .brand .sym{color:var(--amber); font-size:24px; line-height:1}
   .brand .name{font-family:"Oswald",sans-serif; font-weight:700; font-size:19px; letter-spacing:.06em}
-  .brand .name span{color:var(--orange)}
+  .brand .name span{color:var(--amber)}
   .search{position:relative; flex:1; max-width:520px; margin-left:auto}
   .search input{
     width:100%; min-height:38px; padding:8px 36px 8px 34px;
-    background:var(--black); color:var(--bone);
+    background:var(--black); color:var(--ash);
     border:1px solid var(--border); border-radius:8px; outline:none;
   }
-  .search input:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,92,20,.18); outline:none}
-  .search input::placeholder{color:var(--ash)}
+  .search input:focus{border-color:var(--amber); box-shadow:0 0 0 3px rgba(255,180,0,.18); outline:none}
+  .search input::placeholder{color:var(--ash); opacity:.62}
   .search input::-webkit-search-cancel-button{display:none}
   .search .magnifier{position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--ash); pointer-events:none}
   .search .clear{
@@ -83,7 +83,7 @@
   .suggestions.open{display:block}
   .suggestions a{
     display:flex; justify-content:space-between; gap:10px; align-items:baseline;
-    padding:10px 14px; color:var(--bone); border-bottom:1px solid var(--border);
+    padding:10px 14px; color:var(--ash); border-bottom:1px solid var(--border);
   }
   .suggestions a:last-child{border-bottom:0}
   .suggestions a:hover,.suggestions a.active{background:rgba(42,42,48,.55); text-decoration:none}
@@ -91,7 +91,7 @@
   .suggestions .empty{padding:12px 14px; color:var(--ash)}
   #contentsButton{
     display:none; align-items:center; gap:7px; cursor:pointer;
-    background:var(--surface); color:var(--bone); border:1px solid var(--border);
+    background:var(--surface); color:var(--ash); border:1px solid var(--border);
     border-radius:8px; padding:6px 12px; font-weight:600;
   }
 
@@ -112,10 +112,10 @@
   aside.contents h2:first-child{margin-top:0}
   aside.contents nav a{
     display:flex; justify-content:space-between; align-items:center; gap:8px;
-    color:var(--bone); padding:6px 8px; border-radius:6px; font-size:15px; min-height:34px;
+    color:var(--ash); padding:6px 8px; border-radius:6px; font-size:15px; min-height:34px;
   }
   aside.contents nav a:hover{background:rgba(42,42,48,.55); text-decoration:none}
-  aside.contents nav a.active{background:rgba(255,92,20,.14); color:var(--orange)}
+  aside.contents nav a.active{background:rgba(255,180,0,.14); color:var(--amber)}
   aside.contents .count{
     color:var(--ash); font-size:12px; font-family:"JetBrains Mono",monospace;
     border:1px solid var(--border); border-radius:20px; padding:0 7px; line-height:1.7;
@@ -129,34 +129,34 @@
     padding:56px 28px 26px;
   }
   .hero .kicker{color:var(--amber); font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; margin:0 0 8px}
-  .hero h1{font-size:clamp(34px,6vw,54px); margin:0 0 10px; font-weight:700}
-  .hero h1 .rad{color:var(--orange)}
-  .hero p.desc{margin:0 0 20px; max-width:640px; color:var(--bone); font-size:17.5px}
+  .hero h1{font-size:clamp(34px,6vw,54px); margin:0 0 10px; font-weight:700; text-shadow:0 0 6px rgba(255,46,46,.35),0 0 18px rgba(255,46,46,.55),0 0 42px rgba(255,46,46,.28)}
+  .hero h1 .rad{color:var(--amber)}
+  .hero p.desc{margin:0 0 20px; max-width:640px; color:var(--ash); font-size:17.5px}
   .hero .stats{display:flex; flex-wrap:wrap; gap:8px}
   .hero .stats span{
     background:rgba(11,11,13,.72); border:1px solid var(--border); border-radius:20px;
     padding:4px 13px; font-size:14px; color:var(--ash);
   }
-  .hero .stats b{color:var(--bone)}
+  .hero .stats b{color:var(--ash)}
   section.block{margin-top:30px}
   section.block > h2{font-size:24px; margin:0 0 4px; font-weight:600}
   section.block > p.sub{margin:0 0 14px; color:var(--ash)}
   .cat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:12px}
   .cat-card{
     display:block; background:rgba(28,28,32,.92); border:1px solid var(--border);
-    border-radius:var(--radius); padding:16px; color:var(--bone);
+    border-radius:var(--radius); padding:16px; color:var(--ash);
   }
-  .cat-card:hover{border-color:var(--accent,var(--orange)); text-decoration:none}
-  .cat-card .icon{font-size:22px; line-height:1; color:var(--accent,var(--orange))}
+  .cat-card:hover{border-color:var(--accent,var(--amber)); text-decoration:none}
+  .cat-card .icon{font-size:22px; line-height:1; color:var(--accent,var(--amber))}
   .cat-card h3{margin:9px 0 4px; font-size:19px; font-weight:600}
   .cat-card p{margin:0; color:var(--ash); font-size:14.5px}
-  .cat-card .n{margin-top:10px; color:var(--accent,var(--orange)); font-size:13.5px; font-weight:700}
+  .cat-card .n{margin-top:10px; color:var(--accent,var(--amber)); font-size:13.5px; font-weight:700}
   .article-list{display:grid; gap:10px}
   .article-card{
     display:block; background:rgba(28,28,32,.92); border:1px solid var(--border);
-    border-radius:var(--radius); padding:15px 18px; color:var(--bone);
+    border-radius:var(--radius); padding:15px 18px; color:var(--ash);
   }
-  .article-card:hover{border-color:var(--orange); text-decoration:none}
+  .article-card:hover{border-color:var(--amber); text-decoration:none}
   .article-card .row{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px}
   .article-card h3{margin:0; font-size:20px; font-weight:600}
   .tag{
@@ -168,23 +168,23 @@
     border:1px dashed var(--border); border-radius:var(--radius);
     padding:26px; text-align:center; color:var(--ash); background:rgba(28,28,32,.7);
   }
-  .none b{color:var(--bone)}
+  .none b{color:var(--ash)}
 
   /* ---------- Article ---------- */
   .breadcrumb{font-size:14px; color:var(--ash); margin-bottom:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
   .breadcrumb a{color:var(--ash)}
-  .breadcrumb a:hover{color:var(--orange)}
+  .breadcrumb a:hover{color:var(--amber)}
   article.article-page{
     background:rgba(28,28,32,.92); border:1px solid var(--border);
     border-radius:14px; padding:28px 30px 24px;
   }
   article.article-page h1{font-size:clamp(30px,5vw,42px); margin:0 0 6px; font-weight:700}
-  .lede{color:var(--bone); font-size:17.5px; margin:0 0 18px; max-width:760px}
+  .lede{color:var(--ash); font-size:17.5px; margin:0 0 18px; max-width:760px}
   .article-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
   .status{font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; border-radius:20px; padding:2px 10px; border:1px solid}
   .status.in-progress{color:var(--amber); border-color:rgba(255,180,0,.5)}
-  .status.on-hold{color:var(--blue); border-color:rgba(41,98,255,.6)}
-  .status.active{color:var(--green); border-color:rgba(57,255,106,.5)}
+  .status.on-hold{color:var(--ash); border-color:var(--border)}
+  .status.active{color:var(--amber); border-color:rgba(255,180,0,.5)}
   .article-body{display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:start}
   .text h2{
     font-size:23px; font-weight:600; margin:28px 0 8px; padding-bottom:6px;
@@ -195,21 +195,21 @@
   .text p{margin:0 0 12px}
   .text ul{margin:0 0 14px; padding-left:22px}
   .text li{margin-bottom:5px}
-  .text li::marker{color:var(--orange)}
-  .text strong{color:var(--bone)}
+  .text li::marker{color:var(--amber)}
+  .text strong{color:var(--ash)}
   .notice{
     border:1px solid rgba(255,180,0,.45); background:rgba(255,180,0,.07);
     border-radius:8px; padding:12px 16px; margin:0 0 16px; font-size:15px;
   }
   .notice b{color:var(--amber)}
-  .notice.info{border-color:rgba(41,98,255,.55); background:rgba(41,98,255,.08)}
-  .notice.info b{color:var(--blue)}
+  .notice.info{border-color:rgba(255,180,0,.55); background:rgba(255,180,0,.08)}
+  .notice.info b{color:var(--amber)}
   pre.tree{
     background:var(--black); border:1px solid var(--border); border-radius:8px;
     padding:16px 18px; overflow-x:auto; font-family:"JetBrains Mono",monospace;
-    font-size:13.5px; line-height:1.65; color:var(--bone); margin:0 0 16px;
+    font-size:13.5px; line-height:1.65; color:var(--ash); margin:0 0 16px;
   }
-  pre.tree .d{color:var(--orange); font-weight:600}
+  pre.tree .d{color:var(--amber); font-weight:600}
   pre.tree .c{color:var(--ash)}
   table{width:100%; border-collapse:collapse; margin:0 0 16px; font-size:15px}
   th,td{text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); vertical-align:top}
@@ -221,7 +221,7 @@
   }
   .infobox .title{
     background:var(--black); padding:12px 16px; font-family:"Oswald",sans-serif;
-    font-weight:600; font-size:17px; border-bottom:2px solid var(--orange);
+    font-weight:600; font-size:17px; border-bottom:2px solid var(--amber);
   }
   .infobox dl{margin:0; padding:6px 16px 12px}
   .infobox dt{color:var(--ash); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:11px}
@@ -231,16 +231,16 @@
   .see-also .links{display:flex; flex-wrap:wrap; gap:8px}
   .see-also a{
     background:var(--surface); border:1px solid var(--border); border-radius:20px;
-    padding:6px 15px; color:var(--bone); font-weight:600; font-size:14.5px; min-height:36px;
+    padding:6px 15px; color:var(--ash); font-weight:600; font-size:14.5px; min-height:36px;
     display:inline-flex; align-items:center;
   }
-  .see-also a:hover{border-color:var(--orange); text-decoration:none}
+  .see-also a:hover{border-color:var(--amber); text-decoration:none}
   .article-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
   .article-nav a{
     background:rgba(28,28,32,.92); border:1px solid var(--border); border-radius:var(--radius);
-    padding:13px 16px; color:var(--bone); display:block;
+    padding:13px 16px; color:var(--ash); display:block;
   }
-  .article-nav a:hover{border-color:var(--orange); text-decoration:none}
+  .article-nav a:hover{border-color:var(--amber); text-decoration:none}
   .article-nav .direction{color:var(--ash); font-size:12.5px; text-transform:uppercase; letter-spacing:.1em}
   .article-nav .t{font-family:"Oswald",sans-serif; font-weight:600; font-size:17px; margin-top:2px}
   .article-nav a.next{text-align:right}
@@ -250,7 +250,7 @@
   .palette-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:11px; margin:0 0 16px}
   .swatch{
     text-align:left; cursor:pointer; padding:0; overflow:hidden;
-    background:var(--surface); border:1px solid var(--border); border-radius:9px; color:var(--bone);
+    background:var(--surface); border:1px solid var(--border); border-radius:9px; color:var(--ash);
   }
   .swatch:hover{border-color:var(--ash)}
   .swatch .color{height:58px; display:block}
@@ -264,7 +264,7 @@
   .scale-bar{display:grid; grid-template-columns:118px minmax(0,1fr) 92px; gap:12px; align-items:center; font-size:14.5px}
   .scale-bar .u{font-family:"JetBrains Mono",monospace; color:var(--amber); text-align:right}
   .scale-bar .track{background:var(--black); border:1px solid var(--border); border-radius:5px; height:20px; overflow:hidden}
-  .scale-bar .fill{height:100%; background:linear-gradient(90deg,var(--amber),var(--orange))}
+  .scale-bar .fill{height:100%; background:linear-gradient(90deg,rgba(255,180,0,.4),var(--amber))}
   .scale-bar .feet{color:var(--ash)}
 
   footer{
@@ -274,7 +274,7 @@
   #toast{
     position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,16px); z-index:60; opacity:0; pointer-events:none;
-    background:var(--surface); color:var(--bone); border:1px solid var(--green);
+    background:var(--surface); color:var(--ash); border:1px solid var(--amber);
     border-radius:9px; padding:10px 18px; font-weight:600; transition:.22s;
     box-shadow:0 12px 30px rgba(11,11,13,.55); max-width:calc(100vw - 32px); text-align:center;
   }
@@ -343,7 +343,7 @@
 </div>
 
 <footer>
-  <span><span style="color:var(--orange)">☢</span> DYSTOPIA ☢ GAMES</span>
+  <span><span style="color:var(--amber)">☢</span> DYSTOPIA ☢ GAMES</span>
   <span>WASTELAND — working title, not final yet.</span>
 </footer>
 
@@ -360,11 +360,11 @@
    ============================================================ */
 
 var CATEGORIES = [
-  { id:"game",        name:"The Game",    icon:"☢", accent:"var(--orange)", desc:"WASTELAND, the studio and the vision for the game." },
+  { id:"game",        name:"The Game",    icon:"☢", accent:"var(--amber)", desc:"WASTELAND, the studio and the vision for the game." },
   { id:"world",       name:"The World",   icon:"☣", accent:"var(--amber)", desc:"The post-nuclear universe, its places and its mood." },
-  { id:"engine",      name:"Engine",      icon:"⚙", accent:"var(--blue)", desc:"Dystopia ☢ Engine, the homemade engine." },
-  { id:"editor",      name:"Editor",      icon:"▦", accent:"var(--green)", desc:"Dystopia ☢ Editor, the level creation tool." },
-  { id:"development", name:"Development", icon:"⌘", accent:"var(--red)", desc:"Palette, folder hierarchy, scale and project rules." }
+  { id:"engine",      name:"Engine",      icon:"⚙", accent:"var(--amber)", desc:"Dystopia ☢ Engine, the homemade engine." },
+  { id:"editor",      name:"Editor",      icon:"▦", accent:"var(--amber)", desc:"Dystopia ☢ Editor, the level creation tool." },
+  { id:"development", name:"Development", icon:"⌘", accent:"var(--amber)", desc:"Palette, folder hierarchy, scale and project rules." }
 ];
 
 var ARTICLES = [
@@ -382,7 +382,7 @@ var ARTICLES = [
       { title:"Direction", html:
         "<ul>" +
         "<li><strong>Visual style:</strong> cold, grey industrial abandonment, fog, rust — see <a href=\"#/article/the-world\">The World of WASTELAND</a>.</li>" +
-        "<li><strong>Colors:</strong> one official palette everywhere, from the HUD to the editor — see <a href=\"#/article/the-color-palette\">The Color Palette</a>.</li>" +
+        "<li><strong>Colors:</strong> one official palette for the game, from the HUD to the editor. This wiki itself uses <a href=\"#/article/the-color-palette\">its own reduced palette</a>: dark neutrals, ash gray and amber only.</li>" +
         "<li><strong>Technical priorities:</strong> physics and controls first, then the camera.</li>" +
         "<li><strong>In-game console:</strong> <code>F1</code> opens the console, <code>F2</code> cycles the debug overlay (physics, camera, rendering, audio, input, entities).</li>" +
         "</ul>" }
@@ -464,7 +464,7 @@ var ARTICLES = [
         "<p><strong>Dystopia ☢ Editor</strong> is the level editor for <a href=\"#/article/wasteland\">WASTELAND</a>, in the spirit of <strong>TrenchBroom</strong>: fast, direct, made for building brush-based maps.</p>" +
         "<p>Its signature feature: <strong>dynamic lighting is displayed in real time</strong> while editing. What you see in the editor is what the player will see in the game.</p>" },
       { title:"Interface", html:
-        "<p>The editor uses the same <a href=\"#/article/the-color-palette\">official palette</a> as the game: carbon black background, radiation orange, and the three gizmo axes in palette colors — <strong>X</strong> in Alert Red, <strong>Y</strong> in Geiger Green, <strong>Z</strong> in Gizmo Blue.</p>" },
+        "<p>The editor interface sits on a carbon black background, with the three gizmo axes in their own colors — <strong>X</strong> in Alert Red, <strong>Y</strong> in Geiger Green, <strong>Z</strong> in Gizmo Blue.</p>" },
       { title:"Mods", html:
         "<p>The idea of making the editor public, so players can create their own maps and mods, is on the table. Nothing is decided yet.</p>" }
     ],
@@ -472,26 +472,19 @@ var ARTICLES = [
   },
   {
     slug:"the-color-palette", title:"The Color Palette", category:"development", status:"Official", statusClass:"active",
-    summary:"The project's 10 official colors, to be respected everywhere: engine, console, editor, HUD, menus and pages.",
-    keywords:"palette colors orange carbon black hex gizmo geiger",
-    infobox:[["Colors","10"],["Scope","The whole project"],["Yellow","None"]],
+    summary:"The wiki's palette: dark neutrals, ash gray text and amber as the only accent color.",
+    keywords:"palette colors amber carbon black ash gray hex wiki",
+    infobox:[["Colors","5"],["Scope","This wiki"],["Accent","Amber only"]],
     sections:[
-      { title:"The Rule", html:
-        "<p>One palette for the whole project: the engine, the console, the editor, the HUD, the menus and the pages. No color outside the palette, and <strong>no yellow</strong>. Tap a swatch to copy its hex code.</p>" +
+      { title:"The Wiki Palette", html:
+        "<p>The wiki uses five colors: dark neutrals for the backgrounds, ash gray for the text, and <strong>amber as the only accent color</strong> — links, symbols, icons and highlights. Tap a swatch to copy its hex code.</p>" +
         '<div class="palette-grid">' +
         swatch("Carbon Black","#0B0B0D","Main background") +
         swatch("Surface","#1C1C20","Panels and cards") +
         swatch("Borders","#2A2A30","Lines and separators") +
-        swatch("Bone","#E8E3D8","Main text") +
-        swatch("Ash Gray","#9A958A","Secondary text") +
-        swatch("Radiation Orange","#FF5C14","Primary color, links, accents") +
-        swatch("Amber","#FFB400","Warnings") +
-        swatch("Gizmo Blue","#2962FF","Information, gizmo Z axis") +
-        swatch("Alert Red","#FF2E2E","Errors, gizmo X axis") +
-        swatch("Geiger Green","#39FF6A","Success, gizmo Y axis") +
-        "</div>" },
-      { title:"The Gizmo Axes", html:
-        "<p>In <a href=\"#/article/dystopia-editor\">Dystopia ☢ Editor</a>, the three gizmo axes use palette colors: <strong>X</strong> in Alert Red <code>#FF2E2E</code>, <strong>Y</strong> in Geiger Green <code>#39FF6A</code> and <strong>Z</strong> in Gizmo Blue <code>#2962FF</code>. No exceptions anymore.</p>" }
+        swatch("Ash Gray","#9A958A","Text") +
+        swatch("Amber","#FFB400","The only accent: links, symbols, icons") +
+        "</div>" }
     ],
     seeAlso:["dystopia-editor","the-folder-hierarchy"]
   },
