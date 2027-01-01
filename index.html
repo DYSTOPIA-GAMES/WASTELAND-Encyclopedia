@@ -320,7 +320,6 @@
   <div class="topbar-in">
     <button id="contentsButton" aria-expanded="false" aria-controls="contents" aria-label="Open contents"><span aria-hidden="true">☰</span><span class="txt">Contents</span></button>
     <a class="brand" href="#/" aria-label="WASTELAND Encyclopedia home">
-      <span class="sym" aria-hidden="true">☢</span>
       <span class="name">WASTELAND <span class="encyclopedia">Encyclopedia</span></span>
     </a>
     <div class="search">
@@ -441,7 +440,7 @@ function homeView(){
   var h = '<div class="hero">' +
     '<h1>WASTELAND <span class="rad">Encyclopedia</span></h1>' +
     '<p class="desc">Everything about the post-nuclear game, its world, its homemade engine and its level editor. Start from a category below.</p>' +
-    '<div class="stats"><span>Categories</span>' +
+    '<div class="stats"><span>Categories: <b>' + CATEGORIES.length + '</b></span>' +
     "<span>Project Status: <b>In Development</b></span></div></div>";
 
   h += '<section class="block"><h2>The Categories</h2><p class="sub">Five ways into the project.</p><div class="cat-grid">';
