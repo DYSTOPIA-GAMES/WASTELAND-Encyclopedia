@@ -324,8 +324,8 @@
     </a>
     <div class="search">
       <span class="magnifier" aria-hidden="true">⌕</span>
-      <input id="searchField" type="search" placeholder="Search an article…" autocomplete="off"
-             aria-label="Search an article" />
+      <input id="searchField" type="search" placeholder="Search a category…" autocomplete="off"
+             aria-label="Search a category" />
       <button class="clear" id="clearSearch" aria-label="Clear search">✕</button>
       <div class="suggestions" id="suggestions" role="listbox" aria-label="Search results"></div>
     </div>
@@ -362,187 +362,7 @@ var CATEGORIES = [
   { id:"development", name:"Development", icon:"⌘", desc:"Palette, folder hierarchy, scale and project rules." }
 ];
 
-var ARTICLES = [
-  {
-    slug:"wasteland", title:"WASTELAND", category:"game", status:"In Development", statusClass:"in-progress",
-    summary:"The post-nuclear game from DYSTOPIA ☢ GAMES, in the spirit of Half-Life 1, powered by a homemade engine.",
-    keywords:"game fps post-nuclear half-life dystopia title",
-    infobox:[["Studio","DYSTOPIA ☢ GAMES"],["Genre","Post-nuclear FPS"],["Style","Half-Life 1"],["Engine",'<a href="#/article/dystopia-engine">Dystopia ☢ Engine</a>'],["Title","Working title, not final yet"]],
-    sections:[
-      { title:"Overview", html:
-        "<p><strong>WASTELAND</strong> is a post-nuclear game in development at <a href=\"#/article/dystopia-games\">DYSTOPIA ☢ GAMES</a>. It aims for the spirit of <strong>Half-Life 1</strong>: abandoned industrial places, a heavy atmosphere and direct gameplay, with no frills.</p>" +
-        "<p>The name <strong>WASTELAND</strong> is a working title. The final title is still to be found: a single invented word that evokes dystopia, desolation and the nuclear.</p>" },
-      { title:"History", html:
-        "<p>The project began as a mod for <strong>Doom II</strong>, then became a standalone game on <strong>UZDoom</strong>. To keep full control over the game's style and license, development now continues on a homemade engine, <a href=\"#/article/dystopia-engine\">Dystopia ☢ Engine</a>, with its own level editor, <a href=\"#/article/dystopia-editor\">Dystopia ☢ Editor</a>.</p>" },
-      { title:"Direction", html:
-        "<ul>" +
-        "<li><strong>Visual style:</strong> cold, grey industrial abandonment, fog, rust — see <a href=\"#/article/the-world\">The World of WASTELAND</a>.</li>" +
-        "<li><strong>Colors:</strong> one official palette everywhere, from the HUD to the editor — see <a href=\"#/article/the-color-palette\">The Color Palette</a>.</li>" +
-        "<li><strong>Technical priorities:</strong> physics and controls first, then the camera.</li>" +
-        "<li><strong>In-game console:</strong> <code>F1</code> opens the console, <code>F2</code> cycles the debug overlay (physics, camera, rendering, audio, input, entities).</li>" +
-        "</ul>" }
-    ],
-    seeAlso:["dystopia-games","the-world","dystopia-engine","dystopia-editor"]
-  },
-  {
-    slug:"dystopia-games", title:"DYSTOPIA ☢ GAMES", category:"game", status:"Active", statusClass:"active",
-    summary:"The studio behind WASTELAND, Dystopia ☢ Engine and Dystopia ☢ Editor.",
-    keywords:"studio team dystopia games",
-    infobox:[["Game",'<a href="#/article/wasteland">WASTELAND</a>'],["Engine",'<a href="#/article/dystopia-engine">Dystopia ☢ Engine</a>'],["Editor",'<a href="#/article/dystopia-editor">Dystopia ☢ Editor</a>'],["Symbol","☢"]],
-    sections:[
-      { title:"Overview", html:
-        "<p><strong>DYSTOPIA ☢ GAMES</strong> is the studio developing <a href=\"#/article/wasteland\">WASTELAND</a>. The <strong>☢</strong> symbol is part of the identity: it appears in the name of the studio, the engine and the editor.</p>" },
-      { title:"The Name Family", html:
-        "<ul>" +
-        "<li><strong>DYSTOPIA ☢ GAMES</strong> — the studio.</li>" +
-        "<li><strong>Dystopia ☢ Engine</strong> — the homemade game engine.</li>" +
-        "<li><strong>Dystopia ☢ Editor</strong> — the level editor.</li>" +
-        "<li><strong>WASTELAND</strong> — the game (working title).</li>" +
-        "</ul>" +
-        "<p>In the code and the folders, the names stay generic: <code>Engine</code>, <code>Editor</code> and <code>Game</code>. See <a href=\"#/article/the-folder-hierarchy\">The Folder Hierarchy</a>.</p>" },
-      { title:"Philosophy", html:
-        "<p>Build your own tools, from scratch, and make them last: a homemade engine rather than an off-the-shelf one, no GPL-licensed dependencies, and up-to-date technology without chasing trends.</p>" }
-    ],
-    seeAlso:["wasteland","dystopia-engine","dystopia-editor"]
-  },
-  {
-    slug:"the-world", title:"The World of WASTELAND", category:"world", status:"Under Construction", statusClass:"in-progress",
-    summary:"A post-nuclear world of abandoned industries, fog and silence. The story is still being built.",
-    keywords:"universe lore story zone post-nuclear mood places",
-    infobox:[["Setting","Post-nuclear"],["Mood","Abandoned industrial"],["Story","Under construction"]],
-    sections:[
-      { title:"Mood", html:
-        "<p>The world of <a href=\"#/article/wasteland\">WASTELAND</a> is one of cold, grey industrial abandonment: immense factories, cooling towers in the fog, deserted corridors, a heavy sky. Desolation, isolation and despair are at the heart of the intended tone.</p>" },
-      { title:"Story", html:
-        "<div class=\"notice\"><b>Under construction.</b> The story, the places and the characters are still being built. Nothing here is final: articles about the world will arrive as the universe takes shape.</div>" +
-        "<p>This category will host articles on the world's places, factions, creatures and events, once they are settled.</p>" }
-    ],
-    seeAlso:["wasteland","dystopia-games"]
-  },
-  {
-    slug:"dystopia-engine", title:"Dystopia ☢ Engine", category:"engine", status:"On Hold", statusClass:"on-hold",
-    summary:"The homemade game engine, in Vulkan, built to last and to run everywhere.",
-    keywords:"engine vulkan c++ rendering physics character console",
-    infobox:[["Type","Homemade game engine"],["Rendering","Vulkan"],["Platforms","Everywhere, eventually"],["Licenses","No GPL dependencies"],["Status","On hold"]],
-    sections:[
-      { title:"Overview", html:
-        "<p><strong>Dystopia ☢ Engine</strong> is the homemade engine that will power <a href=\"#/article/wasteland\">WASTELAND</a>. It is built from scratch, in the spirit of the engines of the Half-Life 1 era, but with up-to-date technology: <strong>Vulkan</strong> for rendering, and disciplined GPU synchronization from the start.</p>" +
-        "<div class=\"notice info\"><b>On hold.</b> Engine development is currently stopped. The restart will begin with the folder structure and the Vulkan integration, with no audio at first.</div>" },
-      { title:"Goals", html:
-        "<ul>" +
-        "<li><strong>Multiplatform:</strong> the engine must run everywhere, not only on Windows.</li>" +
-        "<li><strong>No GPL dependencies:</strong> keep full control over the game's license.</li>" +
-        "<li><strong>Simple build:</strong> a build script that produces the game and editor executables.</li>" +
-        "<li><strong>Longevity:</strong> an engine built to serve for a long time, not a throwaway prototype.</li>" +
-        "</ul>" },
-      { title:"Architecture", html:
-        "<p>The code is organized in two main layers: <strong>Core</strong>, the foundations, and <strong>Engine</strong>, built on top of it. The game and the editor live beside it, not inside it. The full detail is in <a href=\"#/article/the-folder-hierarchy\">The Folder Hierarchy</a>.</p>" +
-        "<p>A few decisions already made:</p>" +
-        "<ul>" +
-        "<li><strong>Character</strong> means everything that lives, controlled by the player or by AI. An NPC is a role, not a class.</li>" +
-        "<li>The scene, the HUD and the interface are three separate rendering layers, with effects applicable to each one or to all three together.</li>" +
-        "<li>Detail and deformation go through meshes, not true tessellation.</li>" +
-        "<li>One single scale for the whole game, controlled by a <a href=\"#/article/scale\">Scale</a> file in <code>Core/Math</code>.</li>" +
-        "</ul>" },
-      { title:"Data Distribution", html:
-        "<p>In development, the data stays in loose folders, in the manner of Unreal Tournament 99. For release, it will be grouped into encrypted packs by category: <code>Core.pak</code> (shaders, fonts, config), <code>Maps.pak</code>, <code>Textures.pak</code>, <code>Models.pak</code> and <code>Audio.pak</code>.</p>" }
-    ],
-    seeAlso:["dystopia-editor","the-folder-hierarchy","scale","wasteland"]
-  },
-  {
-    slug:"dystopia-editor", title:"Dystopia ☢ Editor", category:"editor", status:"On Hold", statusClass:"on-hold",
-    summary:"The level editor, in the spirit of TrenchBroom, with dynamic lighting in real time.",
-    keywords:"editor levels trenchbroom lighting light maps mods gizmo",
-    infobox:[["Type","Level editor"],["Inspiration","TrenchBroom"],["Preview","Real-time dynamic lighting"],["Status","On hold"]],
-    sections:[
-      { title:"Overview", html:
-        "<p><strong>Dystopia ☢ Editor</strong> is the level editor for <a href=\"#/article/wasteland\">WASTELAND</a>, in the spirit of <strong>TrenchBroom</strong>: fast, direct, made for building brush-based maps.</p>" +
-        "<p>Its signature feature: <strong>dynamic lighting is displayed in real time</strong> while editing. What you see in the editor is what the player will see in the game.</p>" },
-      { title:"Interface", html:
-        "<p>The editor uses the same <a href=\"#/article/the-color-palette\">official palette</a> as the game: carbon black background, radiation orange, and the three gizmo axes in palette colors — <strong>X</strong> in Alert Red, <strong>Y</strong> in Geiger Green, <strong>Z</strong> in Gizmo Blue.</p>" },
-      { title:"Mods", html:
-        "<p>The idea of making the editor public, so players can create their own maps and mods, is on the table. Nothing is decided yet.</p>" }
-    ],
-    seeAlso:["dystopia-engine","the-color-palette","scale"]
-  },
-  {
-    slug:"the-color-palette", title:"The Color Palette", category:"development", status:"Official", statusClass:"active",
-    summary:"The project's 10 official colors, to be respected everywhere: engine, console, editor, HUD, menus and pages.",
-    keywords:"palette colors orange carbon black hex gizmo geiger",
-    infobox:[["Colors","10"],["Scope","The whole project"],["Yellow","None"]],
-    sections:[
-      { title:"The Rule", html:
-        "<p>One palette for the whole project: the engine, the console, the editor, the HUD, the menus and the pages. No color outside the palette, and <strong>no yellow</strong>. Tap a swatch to copy its hex code.</p>" +
-        '<div class="palette-grid">' +
-        swatch("Carbon Black","#0B0B0D","Main background") +
-        swatch("Surface","#1C1C20","Panels and cards") +
-        swatch("Borders","#2A2A30","Lines and separators") +
-        swatch("Bone","#E8E3D8","Main text") +
-        swatch("Ash Gray","#9A958A","Secondary text") +
-        swatch("Radiation Orange","#FF5C14","Primary color, links, accents") +
-        swatch("Amber","#FFB400","Warnings") +
-        swatch("Gizmo Blue","#2962FF","Information, gizmo Z axis") +
-        swatch("Alert Red","#FF2E2E","Errors, gizmo X axis") +
-        swatch("Geiger Green","#39FF6A","Success, gizmo Y axis") +
-        "</div>" },
-      { title:"The Gizmo Axes", html:
-        "<p>In <a href=\"#/article/dystopia-editor\">Dystopia ☢ Editor</a>, the three gizmo axes use palette colors: <strong>X</strong> in Alert Red <code>#FF2E2E</code>, <strong>Y</strong> in Geiger Green <code>#39FF6A</code> and <strong>Z</strong> in Gizmo Blue <code>#2962FF</code>. No exceptions anymore.</p>" }
-    ],
-    seeAlso:["dystopia-editor","the-folder-hierarchy"]
-  },
-  {
-    slug:"the-folder-hierarchy", title:"The Folder Hierarchy", category:"development", status:"Decided", statusClass:"active",
-    summary:"The project organization: Core, Engine, Game, Editor, Data and Ressources at the root, in PascalCase.",
-    keywords:"hierarchy folders structure core engine game editor data ressources pascalcase",
-    infobox:[["Convention","PascalCase"],["Root","Core · Engine · Game · Editor"],["Also","Data · Ressources · Tests · Tools · docs"]],
-    sections:[
-      { title:"The Structure", html:
-        "<p>Folders and files are in <strong>PascalCase</strong>, with no <code>Src/</code> folder. The main pieces live at the root, each with its own subcategories.</p>" +
-        '<pre class="tree">' +
-        '<span class="d">Core/</span>        <span class="c">the foundations</span>\n' +
-        '<span class="d">Engine/</span>      <span class="c">the engine, on top of Core</span>\n' +
-        '<span class="d">Game/</span>        <span class="c">WASTELAND</span>\n' +
-        '<span class="d">Editor/</span>      <span class="c">Dystopia ☢ Editor</span>\n' +
-        '<span class="d">Data/</span>        <span class="c">the game data</span>\n' +
-        '<span class="d">Ressources/</span>  <span class="c">the project resources</span>\n' +
-        '<span class="d">Tests/</span>\n' +
-        '<span class="d">Tools/</span>\n' +
-        '<span class="d">docs/</span>' +
-        "</pre>" },
-      { title:"Core and Engine", html:
-        "<p>The split is simple: <strong>Core</strong> holds the foundations — math, basic physics, input — and <strong>Engine</strong> is built on top of it. The <strong>Game</strong> and the <strong>Editor</strong> use the engine; they do not live inside it.</p>" +
-        "<p>For example, the <a href=\"#/article/scale\">Scale</a> file, which controls the whole scale of the game, lives in <code>Core/Math</code>.</p>" },
-      { title:"Generic Names", html:
-        "<p>In the code, the names stay generic: <code>Engine</code>, <code>Editor</code>, <code>Game</code>. The public names — <a href=\"#/article/dystopia-engine\">Dystopia ☢ Engine</a>, <a href=\"#/article/dystopia-editor\">Dystopia ☢ Editor</a>, <a href=\"#/article/wasteland\">WASTELAND</a> — are for the outside.</p>" }
-    ],
-    seeAlso:["dystopia-engine","scale","the-color-palette"]
-  },
-  {
-    slug:"scale", title:"Scale", category:"development", status:"Locked", statusClass:"active",
-    summary:"The game's single scale: it starts at 64 units, 256 units are ×4, and 32 units make one foot.",
-    keywords:"scale units feet 64 256 32 textures measurements",
-    infobox:[["Base","64 units"],["×4","256 units"],["Conversion","32 units = 1 foot"],["Location","Core/Math"]],
-    sections:[
-      { title:"The Principle", html:
-        "<p>A single <strong>Scale</strong> file, in <code>Core/Math</code>, controls the whole scale of the game. The scale starts at <strong>64 units</strong>: that is the base brick. <strong>256 units</strong> is <strong>×4</strong> the base. And the conversion is fixed: <strong>32 units = 1 foot</strong>.</p>" +
-        '<div class="scale-bars">' +
-        scaleBar(32,"1 foot",12.5) +
-        scaleBar(64,"2 feet — the base",25) +
-        scaleBar(128,"4 feet",50) +
-        scaleBar(256,"8 feet — ×4",100) +
-        "</div>" },
-      { title:"Conversion Table", html:
-        "<table><thead><tr><th>Units</th><th>Feet</th><th>Reference</th></tr></thead><tbody>" +
-        "<tr><td><code>32</code></td><td>1 foot</td><td>The base conversion</td></tr>" +
-        "<tr><td><code>64</code></td><td>2 feet</td><td>The base brick of the scale</td></tr>" +
-        "<tr><td><code>128</code></td><td>4 feet</td><td>×2 the base</td></tr>" +
-        "<tr><td><code>256</code></td><td>8 feet</td><td>×4 the base — one story high</td></tr>" +
-        "</tbody></table>" +
-        "<p>Textures follow the same logic: a 64-pixel texture covers the base brick, and 256 units make 8 feet. When you build a map in <a href=\"#/article/dystopia-editor\">Dystopia ☢ Editor</a>, a wall 256 units high is a full story.</p>" }
-    ],
-    seeAlso:["the-folder-hierarchy","dystopia-engine","dystopia-editor"]
-  }
-];
+var ARTICLES = [];
 
 function swatch(name, hex, usage){
   return '<button type="button" class="swatch" data-hex="' + hex + '" aria-label="Copy ' + name + ' ' + hex + '">' +
@@ -577,12 +397,12 @@ function articleText(a){
   a.sections.forEach(function(s){ t += " " + s.title + " " + s.html.replace(/<[^>]+>/g," "); });
   return normalize(t);
 }
-function searchArticles(q){
+function searchCategories(q){
   q = normalize(q).trim();
-  if (!q) return ARTICLES.slice();
+  if (!q) return CATEGORIES.slice();
   var words = q.split(/\s+/);
-  return ARTICLES.filter(function(a){
-    var t = articleText(a);
+  return CATEGORIES.filter(function(c){
+    var t = normalize(c.name + " " + c.desc);
     return words.every(function(w){ return t.indexOf(w) !== -1; });
   });
 }
@@ -602,7 +422,7 @@ function renderContents(route){
   h += "<h2>Categories</h2><nav>";
   CATEGORIES.forEach(function(c){
     h += '<a href="#/category/' + c.id + '"' + (route.view==="category" && route.id===c.id ? ' class="active"' : "") + '>' +
-      "<span>" + c.icon + " " + escapeHtml(c.name) + '</span><span class="count">' + articlesIn(c.id).length + "</span></a>";
+      "<span>" + c.icon + " " + escapeHtml(c.name) + "</span></a>";
   });
   h += "</nav>";
   $("#contents").innerHTML = h;
@@ -621,18 +441,15 @@ function homeView(){
   var h = '<div class="hero">' +
     '<p class="kicker">☢ DYSTOPIA ☢ GAMES</p>' +
     '<h1>WASTELAND <span class="rad">Encyclopedia</span></h1>' +
-    '<p class="desc">Everything about the post-nuclear game, its world, its homemade engine and its level editor. Search for an article above, or start from a category.</p>' +
-    '<div class="stats"><span><b>' + ARTICLES.length + "</b> articles</span>" +
-    "<span><b>" + CATEGORIES.length + "</b> categories</span>" +
+    '<p class="desc">Everything about the post-nuclear game, its world, its homemade engine and its level editor. Start from a category below.</p>' +
+    '<div class="stats"><span><b>' + CATEGORIES.length + "</b> categories</span>" +
     "<span>Project status: <b>on hold</b></span></div></div>";
 
   h += '<section class="block"><h2>The Categories</h2><p class="sub">Five ways into the project.</p><div class="cat-grid">';
   CATEGORIES.forEach(function(c){
-    var n = articlesIn(c.id).length;
     h += '<a class="cat-card" href="#/category/' + c.id + '">' +
       '<span class="icon" aria-hidden="true">' + c.icon + "</span>" +
-      "<h3>" + escapeHtml(c.name) + "</h3><p>" + escapeHtml(c.desc) + "</p>" +
-      '<p class="n">' + n + (n > 1 ? " articles" : " article") + " →</p></a>";
+      "<h3>" + escapeHtml(c.name) + "</h3><p>" + escapeHtml(c.desc) + "</p></a>";
   });
   h += "</div></section>";
   $("#content").innerHTML = h;
@@ -740,11 +557,11 @@ function updateSuggestions(){
   var q = field.value.trim();
   clearButton.style.display = q ? "block" : "none";
   if (!q) { box.classList.remove("open"); box.innerHTML = ""; return; }
-  var res = searchArticles(q).slice(0, 7);
-  box.innerHTML = res.length ? res.map(function(a){
-    return '<a href="#/article/' + a.slug + '" role="option"><span>' + escapeHtml(a.title) +
-      '</span><span class="cat">' + escapeHtml(category(a.category).name) + "</span></a>";
-  }).join("") : '<div class="empty">No article for “' + escapeHtml(q) + "”.</div>";
+  var res = searchCategories(q).slice(0, 7);
+  box.innerHTML = res.length ? res.map(function(c){
+    return '<a href="#/category/' + c.id + '" role="option"><span>' + c.icon + " " + escapeHtml(c.name) +
+      '</span><span class="cat">Category</span></a>';
+  }).join("") : '<div class="empty">No category for “' + escapeHtml(q) + "”.</div>";
   box.classList.add("open");
 }
 field.addEventListener("input", updateSuggestions);
@@ -752,10 +569,10 @@ field.addEventListener("focus", updateSuggestions);
 field.addEventListener("keydown", function(e){
   if (e.key === "Enter") {
     e.preventDefault();
-    var res = searchArticles(field.value);
+    var res = searchCategories(field.value);
     if (res.length === 1) {
       box.classList.remove("open");
-      location.hash = "#/article/" + res[0].slug;
+      location.hash = "#/category/" + res[0].id;
       field.blur();
     } else {
       /* Several results: leave the suggestions open to choose from. */
